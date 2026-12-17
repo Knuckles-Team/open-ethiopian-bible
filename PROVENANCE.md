@@ -67,7 +67,8 @@ for the full CC0 1.0 legal code and how the two interact.
   used. Taken from the OCR of the archive.org scan (Cornell copy), corrected,
   and proofread page by page against the printed edition, including the closing
   colophon's personal names (Băkaffa, Wăld Săala); Harden's bracketed section
-  references are omitted. Filed as
+  references are omitted, and three obvious misprints in the print are
+  corrected ("trangress", "acording", "youselves"). Filed as
   `books/broader-canon/03-didascalia.md`.
 
 ## This project's own translations (CC0 1.0)
