@@ -7,7 +7,7 @@ ethiopian_canon: "included"
 text_source: "The Book of Jubilees, translated by R. H. Charles (Oxford: Clarendon Press, 1913) — via pseudepigrapha.com (public domain; published before 1931)"
 license: "Public domain"
 chapters: 50
-words: 51671
+words: 51675
 note: "Ethiopic Jubilees (the little Genesis); this web edition presents the Charles text in paragraphs without verse numbers — verse-level numbering follows the printed 1913 Clarendon edition and is not reproduced here"
 ---
 
@@ -115,7 +115,7 @@ And all the angels of the presence, and all the angels of sanctification, these 
 
 And He said unto us: 'Behold, I will separate unto Myself a people from among all the peoples, and these shall keep the Sabbath day, and I will sanctify them unto Myself as My people, and will bless them; as I have sanctified the Sabbath day and do sanctify (it) unto Myself, even so will I bless them, and they shall be My people and I will be their God.
 
-And I have chosen the seed of Jacob from amongst all that I have seen, and have written him down as My first-born son,and have sanctified him unto Myself for ever and ever; and I will teach them the Sabbath day, that they may keep Sabbath thereon from all work.'
+And I have chosen the seed of Jacob from amongst all that I have seen, and have written him down as My first-born son, and have sanctified him unto Myself for ever and ever; and I will teach them the Sabbath day, that they may keep Sabbath thereon from all work.'
 
 And thus He created therein a sign in accordance with which they should keep Sabbath with us on the seventh day, to eat and to drink, and to bless Him who has created all things as He has blessed and sanctified unto Himself a peculiar people above all peoples, and that they should keep Sabbath together with us.
 
@@ -313,7 +313,7 @@ And the judgment of all is ordained and written on the heavenly tablets in right
 
 And there is nothing in heaven or on earth, or in light or in darkness, or in Sheol or in the depth, or in the place of darkness (which is not judged); and all their judgments are ordained and written and engraved.
 
-In regard to all He will judge,the great according to his greatness, and the small according to his smallness, and each according to his way.
+In regard to all He will judge, the great according to his greatness, and the small according to his smallness, and each according to his way.
 
 And He is not one who will regard the person (of any), nor is He one who will receive gifts, if He says that He will execute judgment on each: if one gave everything that is on the earth, He will not regard the gifts or the person (of any), nor accept anything at his hands, for He is a righteous judge.
 
@@ -573,7 +573,7 @@ But it is cold, and the land of Ham is hot, and the land of Shem is neither hot 
 
 And Ham divided amongst his sons, and the first portion came forth for Cush towards the east, and to the west of him for Mizraim, and to the west of him for Put, and to the west of him [and to the west thereof] on the sea for Canaan.
 
-And Shem also divided amongst his sons, and the first portion came forth for Ham and his sons, to the east of the river Tigris till it approachcs the east, the whole land of India, and on the Red Sea on its coast, and the waters of Dedan, and all the mountains of Mebri and Ela, and all the land of Susan and all that is on the side of Pharnak to the Red Sea and the river Tina.
+And Shem also divided amongst his sons, and the first portion came forth for Ham and his sons, to the east of the river Tigris till it approaches the east, the whole land of India, and on the Red Sea on its coast, and the waters of Dedan, and all the mountains of Mebri and Ela, and all the land of Susan and all that is on the side of Pharnak to the Red Sea and the river Tina.
 
 And for Asshur came forth the second Portion, all the land of Asshur and Nineveh and Shinar and to the border of India, and it ascends and skirts the river.
 
@@ -1519,9 +1519,9 @@ And thou knowest that I am smooth, and Esau, my brother, is hairy, and I shall a
 
 And Rebecca, his mother, said unto him: 'Upon me be thy curse, my son, only obey my voice.'
 
-And Jacob obeyed the voice of Rebecca, his mother, and went and fetched two good and fat kids of the goats, and brought them to his mother, and his mother made them ~savoury meat~ such as he loved.
+And Jacob obeyed the voice of Rebecca, his mother, and went and fetched two good and fat kids of the goats, and brought them to his mother, and his mother made them savoury meat such as he loved.
 
-And Rebecca took the goodly rainment of Esau, her elder son, which was with her in the house, and she clothed Jacob, her younger son, (with them), and she put the skins of the kids upon his hands and on the exposed parts of his neck.
+And Rebecca took the goodly raiment of Esau, her elder son, which was with her in the house, and she clothed Jacob, her younger son, (with them), and she put the skins of the kids upon his hands and on the exposed parts of his neck.
 
 And she gave the meat and the bread which she had prepared into the hand of her son Jacob.
 
@@ -2115,7 +2115,7 @@ And Leah his wife died in the fourth year of the second week of the forty-fifth 
 
 and all her sons and his sons came to mourn over Leah his wife with him and to comfort him regarding her, for he was lamenting her for he loved her exceedingly after Rachel her sister died;
 
-for she was perfect and upright in all her ways and honoured Jacob,and all the days that she lived with him he did not hear from her mouth a harsh word, for she was gentle and peaceable and upright and honourable.
+for she was perfect and upright in all her ways and honoured Jacob, and all the days that she lived with him he did not hear from her mouth a harsh word, for she was gentle and peaceable and upright and honourable.
 
 And he remembered all her deeds which she had done during her life and he lamented her exceedingly; for he loved her with all his heart and with all his soul.
 
@@ -2213,7 +2213,7 @@ And 'Asam died, and 'Adath, the son of Barad, who slew Midian in the field of Mo
 
 And 'Adath died, and Salman, from 'Amaseqa, reigned in his stead.
 
-And Salman died,and Saul of Ra'aboth (by the) river, reigned in his stead.
+And Salman died, and Saul of Ra'aboth (by the) river, reigned in his stead.
 
 And Saul died, and Ba'elunan, the son of Achbor, reigned in his stead.
 

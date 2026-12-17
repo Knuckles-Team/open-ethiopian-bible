@@ -7,7 +7,7 @@ ethiopian_canon: "included"
 text_source: "based on the World English Bible (public domain), via the swvincent/BibleInJson dataset (Unlicense)"
 license: "Public domain"
 chapters: 16
-words: 14824
+words: 14826
 ---
 
 # The Good News According to Mark
@@ -341,7 +341,7 @@ He said, “From childhood. **22** Often it has cast him both into the fire and 
 
 **4** They said, “Moses allowed a certificate of divorce to be written, and to divorce her.”
 
-**5** But Jesus said to them, “For your hardness of heart, he wrote you this commandment. **6** But from the beginning of the creation, God made them male and female. **7** For this cause a man will leave his father and mother, and will join to his wife, **8** and the two will become one flesh,so that they are no longer two, but one flesh. **9** What therefore God has joined together, let no man separate.”
+**5** But Jesus said to them, “For your hardness of heart, he wrote you this commandment. **6** But from the beginning of the creation, God made them male and female. **7** For this cause a man will leave his father and mother, and will join to his wife, **8** and the two will become one flesh, so that they are no longer two, but one flesh. **9** What therefore God has joined together, let no man separate.”
 
 **10** In the house, his disciples asked him again about the same matter. **11** He said to them, “Whoever divorces his wife and marries another commits adultery against her. **12** If a woman herself divorces her husband and marries another, she commits adultery.”
 
@@ -492,7 +492,7 @@ The common people heard him gladly. **38** In his teaching he said to them, “B
 
 **12** “Brother will deliver up brother to death, and the father his child. Children will rise up against parents and cause them to be put to death. **13** You will be hated by all men for my name’s sake, but he who endures to the end will be saved.
 
-**14** “But when you see the abomination of desolation,spoken of by Daniel the prophet, standing where it ought not”(let the reader understand), “then let those who are in Judea flee to the mountains, **15** and let him who is on the housetop not go down, nor enter in, to take anything out of his house. **16** Let him who is in the field not return back to take his cloak. **17** But woe to those who are with child and to those who nurse babies in those days! **18** Pray that your flight won’t be in the winter. **19** For in those days there will be oppression, such as there has not been the like from the beginning of the creation which God created until now, and never will be. **20** Unless the Lord had shortened the days, no flesh would have been saved; but for the sake of the chosen ones, whom he picked out, he shortened the days. **21** Then if anyone tells you, ‘Look, here is the Christ!’ or, ‘Look, there!’ don’t believe it. **22** For false christs and false prophets will arise and will show signs and wonders, that they may lead astray, if possible, even the chosen ones. **23** But you watch.
+**14** “But when you see the abomination of desolation, spoken of by Daniel the prophet, standing where it ought not”(let the reader understand), “then let those who are in Judea flee to the mountains, **15** and let him who is on the housetop not go down, nor enter in, to take anything out of his house. **16** Let him who is in the field not return back to take his cloak. **17** But woe to those who are with child and to those who nurse babies in those days! **18** Pray that your flight won’t be in the winter. **19** For in those days there will be oppression, such as there has not been the like from the beginning of the creation which God created until now, and never will be. **20** Unless the Lord had shortened the days, no flesh would have been saved; but for the sake of the chosen ones, whom he picked out, he shortened the days. **21** Then if anyone tells you, ‘Look, here is the Christ!’ or, ‘Look, there!’ don’t believe it. **22** For false christs and false prophets will arise and will show signs and wonders, that they may lead astray, if possible, even the chosen ones. **23** But you watch.
 
 “Behold, I have told you all things beforehand. **24** But in those days, after that oppression, the sun will be darkened, the moon will not give its light, **25** the stars will be falling from the sky, and the powers that are in the heavens will be shaken. **26** Then they will see the Son of Man coming in clouds with great power and glory. **27** Then he will send out his angels, and will gather together his chosen ones from the four winds, from the ends of the earth to the ends of the sky.
 

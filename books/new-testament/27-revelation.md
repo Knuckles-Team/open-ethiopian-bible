@@ -7,7 +7,7 @@ ethiopian_canon: "included"
 text_source: "based on the World English Bible (public domain), via the swvincent/BibleInJson dataset (Unlicense)"
 license: "Public domain"
 chapters: 22
-words: 12016
+words: 12017
 ---
 
 # The Revelation to John
@@ -54,7 +54,7 @@ He laid his right hand on me, saying, “Don’t be afraid. I am the first and t
 
 “The Son of God, who has his eyes like a flame of fire, and his feet are like burnished brass, says these things:
 
-**19** “I know your works, your love, faith, service, patient endurance, and that your last works are more than the first. **20** But I have this against you, that you tolerate your[^13] woman Jezebel, who calls herself a prophetess. She teaches and seduces my servants to commit sexual immorality and to eat things sacrificed to idols. **21** I gave her time to repent, but she refuses to repent of her sexual immorality. **22** Behold, I will throw her and those who commit adultery with her into a bed of great oppression, unless they repent of her works. **23** I will kill her children with Death, and all the assemblies will know that I am he who searches the minds and hearts. I will give to each one of you according to your deeds. **24** But to you I say, to the rest who are in Thyatira—as many as don’t have this teaching, who don’t know what some call ‘the deep things of Satan’—to you I say, I am not putting any other burden on you. **25** Nevertheless, hold that which you have firmly until I come. **26** He who overcomes, and he who keeps my works to the end, to him I will give authority over the nations. **27** He will rule them with a rod of iron, shattering them like clay pots,as I also have received of my Father; **28** and I will give him the morning star. **29** He who has an ear, let him hear what the Spirit says to the assemblies.
+**19** “I know your works, your love, faith, service, patient endurance, and that your last works are more than the first. **20** But I have this against you, that you tolerate your[^13] woman Jezebel, who calls herself a prophetess. She teaches and seduces my servants to commit sexual immorality and to eat things sacrificed to idols. **21** I gave her time to repent, but she refuses to repent of her sexual immorality. **22** Behold, I will throw her and those who commit adultery with her into a bed of great oppression, unless they repent of her works. **23** I will kill her children with Death, and all the assemblies will know that I am he who searches the minds and hearts. I will give to each one of you according to your deeds. **24** But to you I say, to the rest who are in Thyatira—as many as don’t have this teaching, who don’t know what some call ‘the deep things of Satan’—to you I say, I am not putting any other burden on you. **25** Nevertheless, hold that which you have firmly until I come. **26** He who overcomes, and he who keeps my works to the end, to him I will give authority over the nations. **27** He will rule them with a rod of iron, shattering them like clay pots, as I also have received of my Father; **28** and I will give him the morning star. **29** He who has an ear, let him hear what the Spirit says to the assemblies.
 
 ## Chapter 3
 

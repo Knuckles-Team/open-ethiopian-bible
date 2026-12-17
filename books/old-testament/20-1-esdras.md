@@ -7,7 +7,7 @@ ethiopian_canon: "included"
 text_source: "based on the World English Bible (public domain), via the swvincent/BibleInJson dataset (Unlicense)"
 license: "Public domain"
 chapters: 9
-words: 11264
+words: 11263
 ---
 
 # The First Book of Esdras, or Ezra Kali
@@ -212,7 +212,7 @@ words: 11264
 
 **57** twenty golden vessels, and twelve vessels of brass, even of fine brass, glittering like gold. **58** I said to them, “You are holy to the Lord, the vessels are holy, and the gold and the silver are a vow to the Lord, the Lord of our fathers. **59** Watch and keep them until you deliver them to the chiefs of the priests and Levites, and to the principal men of the families of Israel in Jerusalem, in the chambers of our Lord’s house. **60** So the priests and the Levites who received the silver, the gold, and the vessels which were in Jerusalem, brought them into the temple of the Lord.
 
-**61** We left the river Theras on the twelfth day of the first month. We came to Jerusalem by the mighty hand of our Lord which was upon us. The Lord delivered us from from every enemy on the way, and so we came to Jerusalem. **62** When we had been there three days, the silver and gold was weighed and delivered in our Lord’s house on the fourth day to Marmoth the priest the son of Urias. **63** With him was Eleazar the son of Phinees, and with them were Josabdus the son of Jesus and Moeth the son of Sabannus, the Levites. All was delivered to them by number and weight. **64** All the weight of them was recorded at the same hour.
+**61** We left the river Theras on the twelfth day of the first month. We came to Jerusalem by the mighty hand of our Lord which was upon us. The Lord delivered us from every enemy on the way, and so we came to Jerusalem. **62** When we had been there three days, the silver and gold was weighed and delivered in our Lord’s house on the fourth day to Marmoth the priest the son of Urias. **63** With him was Eleazar the son of Phinees, and with them were Josabdus the son of Jesus and Moeth the son of Sabannus, the Levites. All was delivered to them by number and weight. **64** All the weight of them was recorded at the same hour.
 
 **65** Moreover those who had come out of captivity offered sacrifices to the Lord, the God of Israel, even twelve bulls for all Israel, ninety-six rams, **66** seventy-two lambs, and twelve goats for a peace offering—all of them a sacrifice to the Lord. **67** They delivered the king’s commandments to the king’s stewards and to the governors of Coelesyria and Phoenicia; and they honored the people and the temple of the Lord. **68** Now when these things were done, the principal men came to me and said,
 

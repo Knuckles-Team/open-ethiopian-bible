@@ -7,7 +7,7 @@ ethiopian_canon: "included"
 text_source: "based on the World English Bible (public domain), via the swvincent/BibleInJson dataset (Unlicense)"
 license: "Public domain"
 chapters: 21
-words: 19311
+words: 19313
 ---
 
 # The Good News According to John
@@ -288,7 +288,7 @@ But Jesus stooped down and wrote on the ground with his finger. **7** But when t
 
 Jesus said, “Neither do I condemn you. Go your way. From now on, sin no more.”[^24]
 
-**12** Again, therefore, Jesus spoke to them, saying, “I am the light of the world.He who follows me will not walk in the darkness, but will have the light of life.”
+**12** Again, therefore, Jesus spoke to them, saying, “I am the light of the world. He who follows me will not walk in the darkness, but will have the light of life.”
 
 **13** The Pharisees therefore said to him, “You testify about yourself. Your testimony is not valid.”
 
@@ -402,7 +402,7 @@ He said, “He is a prophet.”
 
 **7** Jesus therefore said to them again, “Most certainly, I tell you, I am the sheep’s door. **8** All who came before me are thieves and robbers, but the sheep didn’t listen to them. **9** I am the door. If anyone enters in by me, he will be saved, and will go in and go out and will find pasture. **10** The thief only comes to steal, kill, and destroy. I came that they may have life, and may have it abundantly.
 
-**11** “I am the good shepherd.The good shepherd lays down his life for the sheep. **12** He who is a hired hand, and not a shepherd, who doesn’t own the sheep, sees the wolf coming, leaves the sheep, and flees. The wolf snatches the sheep and scatters them. **13** The hired hand flees because he is a hired hand and doesn’t care for the sheep. **14** I am the good shepherd. I know my own, and I’m known by my own; **15** even as the Father knows me, and I know the Father. I lay down my life for the sheep. **16** I have other sheep which are not of this fold.I must bring them also, and they will hear my voice. They will become one flock with one shepherd. **17** Therefore the Father loves me, because I lay down my life, that I may take it again. **18** No one takes it away from me, but I lay it down by myself. I have power to lay it down, and I have power to take it again. I received this commandment from my Father.”
+**11** “I am the good shepherd. The good shepherd lays down his life for the sheep. **12** He who is a hired hand, and not a shepherd, who doesn’t own the sheep, sees the wolf coming, leaves the sheep, and flees. The wolf snatches the sheep and scatters them. **13** The hired hand flees because he is a hired hand and doesn’t care for the sheep. **14** I am the good shepherd. I know my own, and I’m known by my own; **15** even as the Father knows me, and I know the Father. I lay down my life for the sheep. **16** I have other sheep which are not of this fold.I must bring them also, and they will hear my voice. They will become one flock with one shepherd. **17** Therefore the Father loves me, because I lay down my life, that I may take it again. **18** No one takes it away from me, but I lay it down by myself. I have power to lay it down, and I have power to take it again. I received this commandment from my Father.”
 
 **19** Therefore a division arose again among the Jews because of these words. **20** Many of them said, “He has a demon and is insane! Why do you listen to him?” **21** Others said, “These are not the sayings of one possessed by a demon. It isn’t possible for a demon to open the eyes of the blind, is it?”
 

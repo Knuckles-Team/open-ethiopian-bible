@@ -7,7 +7,7 @@ ethiopian_canon: "included"
 text_source: "based on the World English Bible (public domain), via the swvincent/BibleInJson dataset (Unlicense)"
 license: "Public domain"
 chapters: 28
-words: 24098
+words: 24100
 ---
 
 # The Good News According to Matthew
@@ -312,7 +312,7 @@ They told him, “Yes, Lord.”
 
 **2** Now when John heard in the prison the works of Christ, he sent two of his disciples **3** and said to him, “Are you he who comes, or should we look for another?”
 
-**4** Jesus answered them, “Go and tell John the things which you hear and see: **5** the blind receive their sight, the lame walk, the lepers are cleansed, the deaf hear,the dead are raised up, and the poor have good news preached to them. **6** Blessed is he who finds no occasion for stumbling in me.”
+**4** Jesus answered them, “Go and tell John the things which you hear and see: **5** the blind receive their sight, the lame walk, the lepers are cleansed, the deaf hear, the dead are raised up, and the poor have good news preached to them. **6** Blessed is he who finds no occasion for stumbling in me.”
 
 **7** As these went their way, Jesus began to say to the multitudes concerning John, “What did you go out into the wilderness to see? A reed shaken by the wind? **8** But what did you go out to see? A man in soft clothing? Behold, those who wear soft clothing are in kings’ houses. **9** But why did you go out? To see a prophet? Yes, I tell you, and much more than a prophet. **10** For this is he, of whom it is written, ‘Behold, I send my messenger before your face, who will prepare your way before you.’ **11** Most certainly I tell you, among those who are born of women there has not arisen anyone greater than John the Baptizer; yet he who is least in the Kingdom of Heaven is greater than he. **12** From the days of John the Baptizer until now, the Kingdom of Heaven suffers violence, and the violent take it by force.[^37] **13** For all the prophets and the law prophesied until John. **14** If you are willing to receive it, this is Elijah, who is to come. **15** He who has ears to hear, let him hear.
 
@@ -799,7 +799,7 @@ They said to him, “Of David.”
 
 **9** “Then they will deliver you up to oppression and will kill you. You will be hated by all of the nations for my name’s sake. **10** Then many will stumble, and will deliver up one another, and will hate one another. **11** Many false prophets will arise and will lead many astray. **12** Because iniquity will be multiplied, the love of many will grow cold. **13** But he who endures to the end will be saved. **14** This Good News of the Kingdom will be preached in the whole world for a testimony to all the nations, and then the end will come.
 
-**15** “When, therefore, you see the abomination of desolation,which was spoken of through Daniel the prophet, standing in the holy place (let the reader understand), **16** then let those who are in Judea flee to the mountains. **17** Let him who is on the housetop not go down to take out the things that are in his house. **18** Let him who is in the field not return back to get his clothes. **19** But woe to those who are with child and to nursing mothers in those days! **20** Pray that your flight will not be in the winter nor on a Sabbath, **21** for then there will be great suffering,[^77] such as has not been from the beginning of the world until now, no, nor ever will be. **22** Unless those days had been shortened, no flesh would have been saved. But for the sake of the chosen ones, those days will be shortened.
+**15** “When, therefore, you see the abomination of desolation, which was spoken of through Daniel the prophet, standing in the holy place (let the reader understand), **16** then let those who are in Judea flee to the mountains. **17** Let him who is on the housetop not go down to take out the things that are in his house. **18** Let him who is in the field not return back to get his clothes. **19** But woe to those who are with child and to nursing mothers in those days! **20** Pray that your flight will not be in the winter nor on a Sabbath, **21** for then there will be great suffering,[^77] such as has not been from the beginning of the world until now, no, nor ever will be. **22** Unless those days had been shortened, no flesh would have been saved. But for the sake of the chosen ones, those days will be shortened.
 
 **23** “Then if any man tells you, ‘Behold, here is the Christ!’ or, ‘There!’ don’t believe it. **24** For false christs and false prophets will arise, and they will show great signs and wonders, so as to lead astray, if possible, even the chosen ones.
 

@@ -115,6 +115,13 @@ for the full CC0 1.0 legal code and how the two interact.
 
 ## Known source quirks
 
+- Obvious typographical slips in the sources are corrected without other
+  change: missing spaces after punctuation (Matthew 11:5 and 24:15, Mark 10:8
+  and 13:14, John 8:12 and 10:11, Revelation 2:27, five places in Jubilees),
+  a doubled "from" in 1 Esdras, "ungodiness" (2 Esdras) and "acceptible"
+  (Wisdom), and in Jubilees "approachcs", "rainment" and a stray markup pair
+  around "savoury meat". The Didascalia's corrections are listed in its entry
+  above.
 - Sirach and the Greek-form Esther carry verse-number gaps that exist in the
   WEB source itself; the validator allowlists them.
 - The Prayer of Manasses is incorporated into 2 Chronicles in the church's own
