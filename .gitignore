@@ -1,0 +1,15 @@
+# Build output
+*.html
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# OS / editor
+.DS_Store
+*.swp
+
+# Website build output
+_site/

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: >-
+  If you use this corpus, please cite it using these metadata. The corpus is
+  dedicated to the public domain (CC0 1.0); citation is appreciated but not
+  required.
+title: "Open Ethiopian Bible"
+abstract: >-
+  An English Bible following the Ethiopian Orthodox Tewahedo canon:
+  public-domain source texts plus new translations of 1–3 Meqabyan from the
+  Ge'ez and 4 Baruch from the Greek, dedicated to the public domain.
+type: dataset
+authors:
+  - given-names: Audel
+    family-names: Rouhi
+version: "1.0.0"
+date-released: "2026-12-17"
+license: CC0-1.0
+repository-code: "https://github.com/Knuckles-Team/open-ethiopian-bible"
+keywords:
+  - Bible
+  - Ethiopian Orthodox Tewahedo Church
+  - Ge'ez
+  - Meqabyan
+  - public domain
+  - CC0

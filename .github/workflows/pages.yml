@@ -1,0 +1,59 @@
+name: Website
+
+# Builds the reading site and publishes it to GitHub Pages.
+# Runs on every push to main, once a day (to pick up updates to the study
+# graph in Knuckles-Team/skill-graphs), and on demand.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the study graph
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          repository: Knuckles-Team/skill-graphs
+          ref: main
+          path: _graph
+          sparse-checkout: skill_graphs/skills/jesus-christ-ethiopian-bible-docs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Build the site
+        run: |
+          python tools/build_site.py --out _site \
+            --graph _graph/skill_graphs/skills/jesus-christ-ethiopian-bible-docs \
+            --graph-ref main \
+            --base-url "${{ steps.pages.outputs.base_url }}"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

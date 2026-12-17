@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Validate corpus
+        run: python tools/validate.py
+      - name: Render corpus
+        run: |
+          python tools/render.py --stats
+          python tools/render.py --html corpus.html
+          test -s corpus.html
+          grep -q "Open Ethiopian Bible" corpus.html
+          if grep -q '\*\*1\*\*' corpus.html; then
+            echo "raw markdown verse markers leaked into HTML" >&2
+            exit 1
+          fi
+      - name: Build website
+        run: |
+          python tools/build_site.py --out _site
+          test -s _site/index.html
+          test -s _site/read/genesis.html

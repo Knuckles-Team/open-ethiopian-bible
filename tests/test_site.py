@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Tests for tools/build_site.py (the website generator).
+
+Run: python3 -m unittest discover -s tests -v
+"""
+import json
+import os
+import re
+import sys
+import tempfile
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "tools"))
+
+import build_site  # noqa: E402
+
+
+class TestBookParsing(unittest.TestCase):
+    def build(self, body, slug="test"):
+        return build_site.build_book("x.md", {}, body, "Test", slug)
+
+    def test_verses_and_chapters(self):
+        html, nav, entries, notes = self.build(
+            "# Title\n\n## Chapter 1\n\n**1** In the beginning. **2** And then.\n\n## Chapter 2\n\n**1** Again.\n")
+        self.assertEqual([n["id"] for n in nav], ["c1", "c2"])
+        self.assertIn('id="c1v2"', html)
+        self.assertIn('id="c2v1"', html)
+        self.assertNotIn("**", html)
+        self.assertIn(["c1v1", "1:1", "In the beginning."], entries)
+
+    def test_titled_chapter_heading_becomes_rubric(self):
+        html, nav, _, _ = self.build("## Chapter 63 — The Repentance of the Kings\n\nText.\n")
+        self.assertEqual(nav[0]["id"], "c63")
+        self.assertIn('<p class="rubric">The Repentance of the Kings</p>', html)
+
+    def test_repeated_chapter_numbers_get_book_prefix(self):
+        _, nav, _, _ = self.build(
+            "## The First Book\n\n## Chapter 1\n\nA.\n\n## The Second Book\n\n## Chapter 1\n\nB.\n")
+        ids = [n["id"] for n in nav if not n.get("part")]
+        self.assertEqual(len(ids), len(set(ids)))
+
+    def test_markers_are_styled(self):
+        html, _, _, _ = self.build("## Chapter 1\n\n**1** He went [uncertain: ወሮ] home. [Ge'ez base incomplete]\n")
+        self.assertIn('class="mk unc"', html)
+        self.assertIn('lang="gez"', html)
+        self.assertIn('class="mk gap"', html)
+
+    def test_web_footnotes(self):
+        html, _, _, notes = self.build("## Chapter 1\n\n**1** Text.[^1]\n\n[^1]: 1:1 A note.\n")
+        self.assertIn('href="#fn1"', html)
+        self.assertIn('id="fn1"', notes)
+
+    def test_pseudo_chapter_lines(self):
+        _, nav, _, _ = self.build("Chapter IV.--A title here.\n\nText.\n")
+        self.assertEqual(nav[0]["id"], "c4")
+
+
+class TestMarkdown(unittest.TestCase):
+    def test_blocks(self):
+        out = build_site.md_to_html("## Head\n\nPara *em* and **b**.\n\n- one\n- two\n\n| a | b |\n|---|---|\n| 1 | 2 |\n")
+        self.assertIn('<h2 id="head">Head</h2>', out)
+        self.assertIn("<em>em</em>", out)
+        self.assertIn("<ul><li>one</li><li>two</li></ul>", out)
+        self.assertIn("<td>1</td>", out)
+
+    def test_timeline(self):
+        out = build_site.md_to_html(":::timeline\n1773 | Bruce | Brings Enoch.\n:::\n")
+        self.assertIn('class="timeline"', out)
+        self.assertIn("<h3>Bruce</h3>", out)
+
+
+class TestFullBuild(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.out = os.path.join(cls.tmp.name, "site")
+        cls.site, cls.books, _ = build_site.build(cls.out, None, "https://example.org/oeb/")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_every_book_has_a_page_and_search_data(self):
+        for b in self.books:
+            self.assertTrue(os.path.exists(os.path.join(self.out, "read", b["slug"] + ".html")), b["slug"])
+            self.assertTrue(os.path.exists(os.path.join(self.out, "data", "text", b["slug"] + ".json")))
+        with open(os.path.join(self.out, "data", "books.json"), encoding="utf-8") as f:
+            self.assertEqual(len(json.load(f)), len(self.books))
+
+    def test_chapter_counts_match_frontmatter(self):
+        for b in self.books:
+            want = int(b["meta"].get("chapters") or 0)
+            if want:
+                got = len([n for n in b["nav"] if not n.get("part")])
+                self.assertEqual(got, want, b["slug"])
+
+    def test_every_book_has_an_introduction(self):
+        for b in self.books:
+            self.assertTrue(b["tagline"] and b["intro"], b["key"])
+
+    def test_no_raw_markdown_or_broken_internal_links(self):
+        ids = {}
+        for rel in self.site.pages:
+            with open(os.path.join(self.out, rel), encoding="utf-8") as f:
+                ids[rel] = (f.read())
+        for rel, page in ids.items():
+            self.assertNotRegex(page, r"\*\*\d+\*\*", rel)
+            for href in re.findall(r'href="([^"#:?]+\.html)(?:#([^"]+))?"', page):
+                target = os.path.normpath(os.path.join(os.path.dirname(rel), href[0]))
+                self.assertIn(target, ids, f"{rel} links to missing {href[0]}")
+                if href[1]:
+                    self.assertIn(f'id="{href[1]}"', ids[target], f"{rel} links to missing #{href[1]} in {target}")
+
+    def test_sitemap(self):
+        with open(os.path.join(self.out, "sitemap.xml"), encoding="utf-8") as f:
+            self.assertIn("https://example.org/oeb/read/genesis.html", f.read())
+
+
+if __name__ == "__main__":
+    unittest.main()
