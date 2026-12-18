@@ -68,6 +68,12 @@ the new translations. See
 - Select a verse number to copy a link to that verse.
 - Use the **Aa** button while reading to change the theme, text size, typeface and line length, or to
   hide verse numbers.
-- Press the **←** and **→** keys to move between chapters, **c** to open the contents, and **/** to
-  search.
+- Open the contents from the bar above the text and use **Switch book** at the top to jump to any of
+  the 91 books; the chapter you are on is kept when the next book has the same chapter number.
+- Bookmark what you read with the bookmark button in the reading bar (or the **b** key): choose one
+  of ten colours for the verse you are on. Bookmarked verses carry a coloured dot in the text, and
+  **Your bookmarks** lists everything with a snippet — recolour or remove any of them. Bookmarks are
+  kept on your own device only, in your browser.
+- Press the **←** and **→** keys to move between chapters, **c** to open the contents, **b** to
+  bookmark, and **/** to search.
 - The site remembers where you stopped reading, on your own device only.

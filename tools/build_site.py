@@ -102,6 +102,9 @@ SHORT_NAMES = {
 FEATURED = ["book-of-enoch", "jubilees", "meqabyan-i", "4-baruch", "didascalia",
             "sinodos-teezaz"]
 
+# Bookmark colours offered in the reader (order is stable; CSS uses --mk-c0..9).
+MARK_COLORS = ["red", "rust", "gold", "green", "teal", "blue", "indigo", "violet", "plum", "sepia"]
+
 # Extra abbreviations for linking scripture references in notes and cards.
 REF_ALIASES = {
     "Gen": "genesis", "Ex": "exodus", "Exod": "exodus", "Lev": "leviticus",
@@ -635,6 +638,7 @@ ICONS = {
     "right": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     "menu": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
     "close": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    "bookmark": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10V19.5l-5-3.4-5 3.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
 }
 
 THEME_BOOT = ("<script>(function(){try{var s=JSON.parse(localStorage.getItem('oeb:settings')||'{}');"
@@ -842,7 +846,22 @@ def nav_drawer(b):
     return "".join(html_parts)
 
 
-def build_reader(site, b, prev_b, next_b, linker):
+def book_switcher(cur, books):
+    """The 'switch book' picker shown at the top of the contents drawer."""
+    parts = []
+    for sec in ("old-testament", "new-testament", "broader-canon", "supplementary"):
+        grp = [x for x in books if x["section"] == sec]
+        if not grp:
+            continue
+        opts = "".join(
+            f'<option value="{x["slug"]}"{" selected" if x["slug"] == cur["slug"] else ""}>{esc(x["short"])}</option>'
+            for x in grp)
+        parts.append(f'<optgroup label="{esc(SECTION_LABEL[sec])}">{opts}</optgroup>')
+    return ('<div class="drawer-books"><label for="book-jump">Switch book</label>'
+            f'<select id="book-jump">{"".join(parts)}</select></div>')
+
+
+def build_reader(site, b, prev_b, next_b, linker, all_books):
     root = "../"
     m = b["meta"]
     facts = [SECTION_LABEL[b["section"]], source_short(m),
@@ -882,6 +901,25 @@ def build_reader(site, b, prev_b, next_b, linker):
         pager.append("<span></span>")
     if next_b:
         pager.append(f'<a class="pager-next" href="{next_b["slug"]}.html"><span>Next book</span><strong>{esc(next_b["short"])}</strong></a>')
+    switcher = book_switcher(b, all_books)
+    dots = "".join(f'<button type="button" class="mk-dot c{i}" data-c="{i}" aria-label="Bookmark in {name}"></button>'
+                   for i, name in enumerate(MARK_COLORS))
+    marks_ui = f"""
+<div class="drawer" id="marks" role="dialog" aria-modal="true" aria-label="Your bookmarks" hidden>
+  <div class="drawer-panel">
+    <div class="drawer-head"><strong>Your bookmarks</strong><button class="icon-btn" type="button" data-action="close" aria-label="Close">{ICONS["close"]}</button></div>
+    <div class="drawer-body">
+      <p class="marks-empty" id="marks-empty" hidden>No bookmarks yet. While reading, open the bookmark button in the bar above and choose a colour for the verse you are on.</p>
+      <div id="marks-list"></div>
+    </div>
+  </div>
+</div>
+<div class="popover markpop" id="markpop" role="dialog" aria-label="Bookmark this verse" hidden>
+  <p class="markpop-ref" id="markpop-ref">Scroll to a verse, then choose a colour.</p>
+  <div class="mark-dots" role="group" aria-label="Bookmark colours">{dots}</div>
+  <p class="markpop-state" id="markpop-state" hidden></p>
+  <button type="button" class="markpop-all" data-action="marks-open">Your bookmarks <span id="markpop-count"></span></button>
+</div>"""
     bar = f"""
 <div class="readbar" id="readbar">
   <div class="readbar-in">
@@ -890,6 +928,7 @@ def build_reader(site, b, prev_b, next_b, linker):
     <div class="rb-right">
       <button class="icon-btn" type="button" data-action="prev-ch" aria-label="Previous chapter"{'' if has_toc else ' hidden'}>{ICONS["left"]}</button>
       <button class="icon-btn" type="button" data-action="next-ch" aria-label="Next chapter"{'' if has_toc else ' hidden'}>{ICONS["right"]}</button>
+      <button class="icon-btn marks-btn" type="button" data-action="markpop" aria-label="Bookmark this verse" aria-controls="markpop" aria-expanded="false">{ICONS["bookmark"]}<span class="mark-badge" id="mark-badge" hidden></span></button>
       <button class="icon-btn" type="button" data-action="settings" aria-label="Reading settings" aria-controls="settings" aria-expanded="false">{ICONS["settings"]}</button>
     </div>
   </div>
@@ -916,9 +955,11 @@ def build_reader(site, b, prev_b, next_b, linker):
 <div class="drawer" id="contents" role="dialog" aria-modal="true" aria-label="Contents of {esc(b['short'])}" hidden>
   <div class="drawer-panel">
     <div class="drawer-head"><strong>{esc(b['short'])}</strong><button class="icon-btn" type="button" data-action="close" aria-label="Close">{ICONS["close"]}</button></div>
+    {switcher}
     <div class="drawer-body">{drawer}</div>
   </div>
 </div>
+{marks_ui}
 <div class="popover settings" id="settings" role="dialog" aria-label="Reading settings" hidden>
   <div class="set-row"><span>Theme</span><div class="seg" data-setting="theme">
     <button type="button" data-value="parchment">Parchment</button><button type="button" data-value="light">Light</button><button type="button" data-value="dark">Dark</button></div></div>
@@ -1285,7 +1326,7 @@ def build(out, graph_dir=None, base_url="", graph_ref="main"):
 
     reader_linker = linker_factory("../")
     for i, b in enumerate(books):
-        build_reader(site, b, books[i - 1] if i else None, books[i + 1] if i + 1 < len(books) else None, reader_linker)
+        build_reader(site, b, books[i - 1] if i else None, books[i + 1] if i + 1 < len(books) else None, reader_linker, books)
     essays = load_essays()
     build_home(site, books, by_slug, essays)
     build_essays(site, essays, linker_factory)

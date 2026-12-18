@@ -5,12 +5,17 @@
   "use strict";
   var doc = document.documentElement;
   var root = document.body.getAttribute("data-root") || "";
-  var KEY_SET = "oeb:settings", KEY_LAST = "oeb:last";
+  var KEY_SET = "oeb:settings", KEY_LAST = "oeb:last", KEY_MARKS = "oeb:marks";
 
   function load(key, def) { try { return JSON.parse(localStorage.getItem(key)) || def; } catch (e) { return def; } }
   function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* private mode */ } }
   function $(sel, el) { return (el || document).querySelector(sel); }
   function $$(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  // Bookmark colours; keep in sync with MARK_COLORS in tools/build_site.py.
+  var MK_NAMES = ["red", "rust", "gold", "green", "teal", "blue", "indigo", "violet", "plum", "sepia"];
+  function colorName(i) { return MK_NAMES[i] || "colour"; }
 
   var settings = load(KEY_SET, {});
 
@@ -60,6 +65,8 @@
     } else if (act === "contents") { openDrawer(); }
     else if (act === "close") { closeDrawer(); }
     else if (act === "settings") { togglePopover(el); }
+    else if (act === "markpop") { toggleMarkPop(el); }
+    else if (act === "marks-open") { closeMarkPop(); renderMarks(); openDrawer(marksDrawer); }
     else if (act === "size-down" || act === "size-up") {
       var cur = settings.size || parseFloat(getComputedStyle(doc).getPropertyValue("--read-size")) || 20;
       settings.size = Math.max(14, Math.min(30, cur + (act === "size-up" ? 1 : -1)));
@@ -81,42 +88,66 @@
   // ---------------------------------------------------------------- reader
   var reader = $(".reader");
   var drawer = $("#contents");
+  var marksDrawer = $("#marks");
   var pop = $("#settings");
+  var markpopEl = $("#markpop");
   var lastFocus = null;
+  var openD = null;
 
-  function openDrawer() {
-    if (!drawer) return;
+  function openDrawer(el) {
+    el = el || drawer;
+    if (!el) return;
+    if (openD && openD !== el) hideDrawer(openD);
+    if (!el.hidden) return;
+    openD = el;
     lastFocus = document.activeElement;
-    drawer.hidden = false;
-    var cur = $(".drawer .current"); if (cur) cur.scrollIntoView({ block: "center" });
-    var btn = $('[data-action="contents"]'); if (btn) btn.setAttribute("aria-expanded", "true");
-    ($(".drawer .current") || $(".drawer [data-action=close]")).focus();
+    el.hidden = false;
+    var cur = $(".current", el); if (cur) cur.scrollIntoView({ block: "center" });
+    var f = cur || $("[data-action=close]", el); if (f) f.focus();
+    if (el === drawer) { var btn = $('[data-action="contents"]'); if (btn) btn.setAttribute("aria-expanded", "true"); }
+  }
+  function hideDrawer(el) {
+    el.hidden = true;
+    if (openD === el) openD = null;
+    if (el === drawer) { var btn = $('[data-action="contents"]'); if (btn) btn.setAttribute("aria-expanded", "false"); }
   }
   function closeDrawer() {
-    if (!drawer || drawer.hidden) return;
-    drawer.hidden = true;
-    var btn = $('[data-action="contents"]'); if (btn) btn.setAttribute("aria-expanded", "false");
+    if (!openD) return;
+    var el = openD; hideDrawer(el);
     if (lastFocus) lastFocus.focus();
   }
   function togglePopover(btn) {
     if (!pop) return;
     pop.hidden = !pop.hidden;
     btn.setAttribute("aria-expanded", String(!pop.hidden));
-    if (!pop.hidden) { var f = $("button", pop); if (f) f.focus(); }
+    if (!pop.hidden) { closeMarkPop(); var f = $("button", pop); if (f) f.focus(); }
   }
-  if (drawer) {
-    drawer.addEventListener("click", function (e) {
-      if (e.target === drawer) closeDrawer();
-      if (e.target.closest("a[href^='#']")) closeDrawer();
+  function closeMarkPop() {
+    if (!markpopEl || markpopEl.hidden) return;
+    markpopEl.hidden = true;
+    var b = $('[data-action="markpop"]'); if (b) b.setAttribute("aria-expanded", "false");
+  }
+  [drawer, marksDrawer].forEach(function (d) {
+    if (!d) return;
+    d.addEventListener("click", function (e) {
+      if (e.target === d) closeDrawer();
+      if (e.target.closest("a[href^='#']") || e.target.closest(".mark-ref")) closeDrawer();
     });
-  }
+  });
   document.addEventListener("click", function (e) {
     if (pop && !pop.hidden && !e.target.closest("#settings") && !e.target.closest("[data-action=settings]")) {
       pop.hidden = true; var b = $("[data-action=settings]"); if (b) b.setAttribute("aria-expanded", "false");
     }
+    if (markpopEl && !markpopEl.hidden && !e.target.closest("#markpop") && !e.target.closest("[data-action=markpop]")) {
+      closeMarkPop();
+    }
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { closeDrawer(); if (pop) pop.hidden = true; }
+    if (e.key === "Escape") {
+      closeDrawer();
+      if (pop) { pop.hidden = true; var sb = $("[data-action=settings]"); if (sb) sb.setAttribute("aria-expanded", "false"); }
+      closeMarkPop();
+    }
     var typing = /input|textarea|select/i.test((e.target.tagName || "")) || e.target.isContentEditable;
     if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === "/") { e.preventDefault(); location.href = root + "search.html"; }
@@ -124,6 +155,7 @@
     if (e.key === "ArrowLeft" || e.key === "[") stepChapter(-1);
     if (e.key === "ArrowRight" || e.key === "]") stepChapter(1);
     if (e.key === "c") openDrawer();
+    if (e.key === "b") { e.preventDefault(); toggleMarkPop($('[data-action="markpop"]')); }
   });
 
   var chapters = reader ? $$(".text section[id]") : [];
@@ -215,6 +247,189 @@
       var span = document.createElement("span"); span.className = "hl";
       var mid = n.splitText(hit); mid.splitText(len);
       span.textContent = mid.nodeValue; mid.parentNode.replaceChild(span, mid);
+    });
+  }
+
+  // ---------------------------------------------------------------- book switcher
+  // The picker atop the contents drawer jumps to any book, keeping the
+  // chapter number when the target book has the same chapter.
+  var jump = $("#book-jump");
+  if (jump && reader) {
+    jump.addEventListener("change", function () {
+      var slug = jump.value;
+      if (!slug || slug === reader.dataset.book) return;
+      var url = root + "read/" + encodeURIComponent(slug) + ".html";
+      var num = current && (current.id.match(/(\d+)$/) || [])[1];
+      if (!num) { location.href = url; return; }
+      fetch(root + "data/books.json").then(function (r) { return r.json(); }).then(function (list) {
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].slug === slug && list[i].chapters && list[i].chapters["c" + num]) { url += "#c" + num; break; }
+        }
+        location.href = url;
+      }).catch(function () { location.href = url; });
+    });
+  }
+
+  // ---------------------------------------------------------------- bookmarks
+  // Up to ten colours of bookmark on verses (or, where a book has no verse
+  // numbers, on chapters). Kept on this device in localStorage; the pages
+  // themselves need no JavaScript.
+  var marks = load(KEY_MARKS, []);
+  if (!Array.isArray(marks)) marks = [];
+  marks = marks.filter(function (m) { return m && m.k && m.slug && typeof m.c === "number"; });
+
+  function findMark(k) {
+    for (var i = 0; i < marks.length; i++) if (marks[i].k === k) return marks[i];
+    return null;
+  }
+  function verseAt() {
+    if (!reader) return null;
+    var probe = innerHeight * 0.3;
+    var scope = current ? $$("sup.v", current) : $$("sup.v", $("#text"));
+    var best = null;
+    for (var i = 0; i < scope.length; i++) {
+      if (scope[i].getBoundingClientRect().top - probe <= 0) best = scope[i]; else break;
+    }
+    return best;
+  }
+  function markTarget() {
+    if (!reader) return null;
+    var slug = reader.dataset.book, title = reader.dataset.title;
+    var sup = verseAt();
+    if (sup && sup.id) {
+      var sec = sup.closest("section[id]");
+      var chNum = "";
+      if (sec) {
+        var n = $(".ch-num", sec);
+        chNum = n ? n.textContent.trim() : ((sec.id.match(/(\d+)$/) || [])[1] || "");
+      }
+      var vNum = sup.textContent.trim();
+      // The verse's own text runs from its number up to the next verse number.
+      var text = "", node = sup.nextSibling;
+      while (node && !(node.nodeType === 1 && node.classList && node.classList.contains("v"))) {
+        text += node.textContent;
+        node = node.nextSibling;
+      }
+      text = text.trim().replace(/\s+/g, " ");
+      if (text.length > 160) text = text.slice(0, 160) + "…";
+      return { slug: slug, title: title, ch: sec ? sec.id : "", v: sup.id,
+               ref: title + (chNum ? " " + chNum + ":" : "") + vNum, text: text, k: slug + "|" + sup.id };
+    }
+    var lab = current ? chapterLabel(current) : "";
+    return { slug: slug, title: title, ch: current ? current.id : "", v: "",
+             ref: title + (lab ? " · " + lab : ""), text: "", k: slug + "|" + (current ? current.id : "") };
+  }
+  var popTarget = null;
+  function refreshMarkPop() {
+    if (!markpopEl) return;
+    popTarget = markTarget();
+    var refEl = $("#markpop-ref"), stateEl = $("#markpop-state");
+    $$(".mk-dot", markpopEl).forEach(function (d) { d.classList.remove("on"); });
+    if (!refEl) return;
+    if (!popTarget) {
+      refEl.innerHTML = "<b>Nowhere to bookmark</b>";
+      if (stateEl) stateEl.hidden = true;
+      return;
+    }
+    var ex = findMark(popTarget.k);
+    refEl.innerHTML = "<b>" + esc(popTarget.ref) + "</b>" +
+      (popTarget.text ? '<span class="mark-snip">' + esc(popTarget.text) + "</span>" : "");
+    if (ex) {
+      var dot = $(".mk-dot.c" + ex.c, markpopEl); if (dot) dot.classList.add("on");
+      if (stateEl) {
+        stateEl.hidden = false;
+        stateEl.textContent = "Bookmarked in " + colorName(ex.c) + ". Pick another colour to change it, or the same one to remove it.";
+      }
+    } else if (stateEl) stateEl.hidden = true;
+  }
+  function toggleMarkPop(btn) {
+    if (!markpopEl) return;
+    if (!markpopEl.hidden) { closeMarkPop(); return; }
+    if (pop && !pop.hidden) {
+      pop.hidden = true; var sb = $("[data-action=settings]"); if (sb) sb.setAttribute("aria-expanded", "false");
+    }
+    refreshMarkPop();
+    markpopEl.hidden = false;
+    if (btn) btn.setAttribute("aria-expanded", "true");
+    var f = $(".mk-dot.on", markpopEl) || $(".mk-dot", markpopEl); if (f) f.focus();
+  }
+  function setMark(m) {
+    var ex = findMark(m.k);
+    if (ex) { ex.c = m.c; ex.t = Date.now(); if (m.text) ex.text = m.text; }
+    else marks.push({ k: m.k, slug: m.slug, title: m.title, ch: m.ch, v: m.v, ref: m.ref, text: m.text, c: m.c, t: Date.now() });
+    save(KEY_MARKS, marks);
+  }
+  function removeMark(k) {
+    marks = marks.filter(function (m) { return m.k !== k; });
+    save(KEY_MARKS, marks);
+  }
+  function updateBadge() {
+    var b = $("#mark-badge");
+    if (b) { b.hidden = !marks.length; b.textContent = marks.length > 9 ? "9+" : String(marks.length); }
+    var c = $("#markpop-count"); if (c) c.textContent = marks.length ? "(" + marks.length + ")" : "";
+  }
+  function paintMarks() {
+    if (!reader) return;
+    $$(".text sup.v.marked").forEach(function (el) {
+      el.classList.remove("marked");
+      for (var i = 0; i < MK_NAMES.length; i++) el.classList.remove("c" + i);
+    });
+    var slug = reader.dataset.book;
+    marks.forEach(function (m) {
+      if (m.slug !== slug || !m.v) return;
+      var el = document.getElementById(m.v);
+      if (el && el.classList && el.classList.contains("v")) el.classList.add("marked", "c" + m.c);
+    });
+  }
+  function renderMarks() {
+    var listEl = $("#marks-list"), emptyEl = $("#marks-empty");
+    if (!listEl) return;
+    if (emptyEl) emptyEl.hidden = marks.length > 0;
+    var sorted = marks.slice().sort(function (a, b) { return (b.t || 0) - (a.t || 0); });
+    listEl.innerHTML = sorted.map(function (m) {
+      var href = root + "read/" + encodeURIComponent(m.slug) + ".html#" + encodeURIComponent(m.v || m.ch || "");
+      return '<div class="mark-row" data-k="' + esc(m.k) + '">' +
+        '<button type="button" class="mk-dot row-dot c' + m.c + '" data-act="recolor" title="' + colorName(m.c) + '" aria-label="Bookmark colour ' + colorName(m.c) + '. Activate to change it." ></button>' +
+        '<div class="mark-main"><a class="mark-ref" href="' + href + '">' + esc(m.ref) + "</a>" +
+        (m.text ? '<span class="mark-snip">' + esc(m.text) + "</span>" : "") + "</div>" +
+        '<button type="button" class="mark-del" data-act="del" aria-label="Remove the bookmark for ' + esc(m.ref) + '">×</button></div>';
+    }).join("");
+    updateBadge();
+  }
+
+  if (reader) {
+    renderMarks(); paintMarks();
+    var listEl = $("#marks-list");
+    if (listEl) listEl.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-act]");
+      if (!btn) return;
+      var row = btn.closest(".mark-row"); if (!row) return;
+      var m = findMark(row.getAttribute("data-k")); if (!m) return;
+      if (btn.getAttribute("data-act") === "del") {
+        removeMark(m.k);
+        toast("Bookmark removed");
+      } else if (btn.getAttribute("data-act") === "recolor") {
+        m.c = (m.c + 1) % MK_NAMES.length; m.t = Date.now();
+        save(KEY_MARKS, marks);
+        toast("Colour: " + colorName(m.c));
+      } else return;
+      renderMarks(); paintMarks();
+      if (markpopEl && !markpopEl.hidden) refreshMarkPop();
+    });
+    if (markpopEl) markpopEl.addEventListener("click", function (e) {
+      var d = e.target.closest(".mk-dot");
+      if (!d || !popTarget) return;
+      var c = parseInt(d.getAttribute("data-c"), 10);
+      var ex = findMark(popTarget.k);
+      if (ex && ex.c === c) {
+        removeMark(popTarget.k);
+        toast("Bookmark removed");
+      } else {
+        setMark({ k: popTarget.k, slug: popTarget.slug, title: popTarget.title, ch: popTarget.ch, v: popTarget.v,
+                  ref: popTarget.ref, text: popTarget.text, c: c });
+        toast("Bookmarked " + popTarget.ref + " in " + colorName(c));
+      }
+      renderMarks(); paintMarks(); refreshMarkPop();
     });
   }
 

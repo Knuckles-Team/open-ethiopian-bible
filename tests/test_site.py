@@ -116,6 +116,52 @@ class TestFullBuild(unittest.TestCase):
         with open(os.path.join(self.out, "sitemap.xml"), encoding="utf-8") as f:
             self.assertIn("https://example.org/oeb/read/genesis.html", f.read())
 
+    def test_book_switcher_on_every_reader_page(self):
+        for b in self.books:
+            with open(os.path.join(self.out, "read", b["slug"] + ".html"), encoding="utf-8") as f:
+                page = f.read()
+            self.assertIn('<select id="book-jump">', page, b["slug"])
+            # Every book is offered exactly once, grouped into sections.
+            opts = re.findall(r'<option value="([^"]+)"', page)
+            self.assertEqual(len(opts), len(self.books), b["slug"])
+            self.assertEqual(len(set(opts)), len(opts), b["slug"])
+            for sec in ("old-testament", "new-testament", "broader-canon", "supplementary"):
+                self.assertIn(f'<optgroup label="{build_site.SECTION_LABEL[sec]}">', page, b["slug"])
+            # The current book is selected.
+            self.assertIn(f'<option value="{b["slug"]}" selected>', page, b["slug"])
+
+    def test_bookmark_ui_on_every_reader_page(self):
+        self.assertEqual(len(build_site.MARK_COLORS), 10)
+        self.assertEqual(len(set(build_site.MARK_COLORS)), 10)
+        for b in self.books:
+            with open(os.path.join(self.out, "read", b["slug"] + ".html"), encoding="utf-8") as f:
+                page = f.read()
+            self.assertIn('data-action="markpop"', page, b["slug"])
+            self.assertIn('id="markpop"', page, b["slug"])
+            self.assertIn('id="marks"', page, b["slug"])
+            self.assertIn('id="marks-list"', page, b["slug"])
+            dots = re.findall(r'class="mk-dot c(\d)"', page)
+            self.assertEqual([int(d) for d in dots], list(range(10)), b["slug"])
+
+    def test_styles_and_script_cover_the_new_ui(self):
+        with open(os.path.join(self.out, "assets", "style.css"), encoding="utf-8") as f:
+            css = f.read()
+        for i, color in enumerate(build_site.MARK_COLORS):
+            self.assertIn(f"--mk-c{i}:", css, color)
+        for sel in (".drawer-books select", ".mark-dots", ".mk-dot", ".drawer-books",
+                    ".mark-row", ".popover.markpop", ".mark-badge", "sup.v.marked"):
+            self.assertIn(sel, css)
+        with open(os.path.join(self.out, "assets", "app.js"), encoding="utf-8") as f:
+            js = f.read()
+        self.assertIn("oeb:marks", js)
+        self.assertIn("book-jump", js)
+        self.assertIn("markpop", js)
+        # The colour list in the script must match the generator's.
+        m = re.search(r"MK_NAMES = \[([^\]]+)\]", js)
+        self.assertIsNotNone(m)
+        self.assertEqual([c.strip().strip('"') for c in m.group(1).split(",")],
+                         build_site.MARK_COLORS)
+
 
 if __name__ == "__main__":
     unittest.main()

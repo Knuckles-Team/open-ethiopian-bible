@@ -276,6 +276,8 @@ Actions on every push to `main`. It adds:
   source, and a chapter menu;
 - reading settings (parchment, light and dark themes, text size, typeface, line
   length, verse numbers), "continue reading", and links to individual verses;
+- a book switcher in the contents menu that jumps to any book while keeping
+  your chapter number, and coloured verse bookmarks kept on your own device;
 - full-text search across every book, running in the browser;
 - history pages: Aksum and the coming of Christianity, the canon, Enoch and
   Jubilees, the Ge'ez language and its manuscripts, and the Tewahedo church;

@@ -24,6 +24,10 @@
   --geez: "Noto Serif Ethiopic", "Abyssinica SIL", "Nyala", "Kefa", "Ebrima", "Noto Sans Ethiopic", serif;
   --read-size: 20px;
   --measure: 36em;
+  /* Bookmark colours (keep in sync with MARK_COLORS in tools/build_site.py). */
+  --mk-c0: #c0392b; --mk-c1: #bf5b17; --mk-c2: #a8821c; --mk-c3: #2e7d43;
+  --mk-c4: #1f7e78; --mk-c5: #2b5fb0; --mk-c6: #4747a8; --mk-c7: #7d3fa8;
+  --mk-c8: #a83a6e; --mk-c9: #6b4a2f;
   color-scheme: light;
 }
 :root[data-theme="light"] {
@@ -34,6 +38,9 @@
   --bg: #15110d; --paper: #1c1712; --paper-2: #221c16; --ink: #ece2d0; --ink-2: #d2c5b0;
   --muted: #a3937d; --line: #362c22; --line-2: #4a3d30; --red: #e0705f; --red-2: #f08b7b;
   --red-soft: #3a1f19; --gold: #d8ac55; --gold-soft: #33291a; --green: #8dbf98;
+  --mk-c0: #e57368; --mk-c1: #e08a4e; --mk-c2: #d8ac55; --mk-c3: #7cc98f;
+  --mk-c4: #56c2b8; --mk-c5: #7aa7e8; --mk-c6: #9a9ae8; --mk-c7: #c48ae0;
+  --mk-c8: #e08ab4; --mk-c9: #c8a074;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -12px rgba(0, 0, 0, .6);
   color-scheme: dark;
 }
@@ -42,6 +49,9 @@
     --bg: #15110d; --paper: #1c1712; --paper-2: #221c16; --ink: #ece2d0; --ink-2: #d2c5b0;
     --muted: #a3937d; --line: #362c22; --line-2: #4a3d30; --red: #e0705f; --red-2: #f08b7b;
     --red-soft: #3a1f19; --gold: #d8ac55; --gold-soft: #33291a; --green: #8dbf98;
+    --mk-c0: #e57368; --mk-c1: #e08a4e; --mk-c2: #d8ac55; --mk-c3: #7cc98f;
+    --mk-c4: #56c2b8; --mk-c5: #7aa7e8; --mk-c6: #9a9ae8; --mk-c7: #c48ae0;
+    --mk-c8: #e08ab4; --mk-c9: #c8a074;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -12px rgba(0, 0, 0, .6);
     color-scheme: dark;
   }
@@ -351,6 +361,78 @@ sup.v:target, .text p:target { background: var(--gold-soft); border-radius: 4px;
 .toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: .65rem 1.1rem; border-radius: 999px; font-size: .9rem; z-index: 60; box-shadow: var(--shadow); }
 @keyframes fade { from { opacity: 0; } }
 @keyframes slide { from { transform: translateX(-30px); opacity: .4; } }
+
+/* ------------------------------------------------ book switcher & bookmarks */
+.drawer-books { padding: .9rem 1.3rem .9rem; border-bottom: 1px solid var(--line); display: grid; gap: .4rem; }
+.drawer-books label { font: 600 .7rem/1 var(--sans); letter-spacing: .13em; text-transform: uppercase; color: var(--gold); }
+.drawer-books select {
+  width: 100%; border: 1px solid var(--line-2); background: var(--paper-2); color: var(--ink);
+  border-radius: 10px; padding: .55rem .7rem; font: 600 .95rem/1.3 var(--sans); cursor: pointer;
+}
+.drawer-books select:hover { border-color: var(--red); }
+
+.marks-btn { position: relative; }
+.mark-badge {
+  position: absolute; top: 3px; right: 1px; min-width: 16px; height: 16px; padding: 0 3px;
+  border-radius: 999px; background: var(--red-2); color: #fff8ee;
+  font: 700 .62rem/16px var(--sans); text-align: center; pointer-events: none;
+}
+
+.popover.markpop {
+  position: fixed; z-index: 40; top: 7rem; right: max(1rem, calc((100vw - 76rem) / 2 + 1rem));
+  width: min(20rem, calc(100vw - 2rem));
+  background: var(--paper); border: 1px solid var(--line-2); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 1rem; display: grid; gap: .7rem; animation: fade .12s;
+}
+.markpop-ref { margin: 0; font: .9rem/1.5 var(--sans); color: var(--ink-2); }
+.markpop-ref b { display: block; font: 600 1.05rem/1.3 var(--serif); color: var(--ink); }
+.markpop-ref .mark-snip { display: block; margin-top: .3rem; color: var(--muted); font-size: .84rem; }
+.mark-dots { display: grid; grid-template-columns: repeat(5, 24px); gap: .5rem; }
+.markpop-state { margin: 0; font-size: .8rem/1.5 var(--sans); color: var(--muted); }
+.markpop-all {
+  border: 1px solid var(--line-2); background: var(--paper-2); color: var(--ink-2);
+  border-radius: 999px; padding: .5rem .9rem; font: 600 .85rem/1 var(--sans); cursor: pointer;
+}
+.markpop-all:hover { border-color: var(--red); color: var(--red); }
+
+.mk-dot {
+  width: 24px; height: 24px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+  background: var(--mk, var(--red)); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .18);
+}
+.mk-dot.c0 { --mk: var(--mk-c0); } .mk-dot.c1 { --mk: var(--mk-c1); }
+.mk-dot.c2 { --mk: var(--mk-c2); } .mk-dot.c3 { --mk: var(--mk-c3); }
+.mk-dot.c4 { --mk: var(--mk-c4); } .mk-dot.c5 { --mk: var(--mk-c5); }
+.mk-dot.c6 { --mk: var(--mk-c6); } .mk-dot.c7 { --mk: var(--mk-c7); }
+.mk-dot.c8 { --mk: var(--mk-c8); } .mk-dot.c9 { --mk: var(--mk-c9); }
+.mk-dot:hover { transform: scale(1.12); }
+.mk-dot.on { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.mark-row { display: flex; align-items: flex-start; gap: .65rem; padding: .75rem 0; border-bottom: 1px solid var(--line); }
+.mark-row:last-child { border-bottom: 0; }
+.row-dot { flex: none; margin-top: .1rem; }
+.mark-main { flex: 1; min-width: 0; display: grid; gap: .2rem; }
+.mark-ref { font: 600 .98rem/1.3 var(--serif); text-decoration: none; }
+.mark-ref:hover { text-decoration: underline; }
+.mark-snip {
+  font-size: .82rem/1.45 var(--sans); color: var(--muted);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.mark-del {
+  flex: none; border: 0; background: transparent; color: var(--muted); cursor: pointer;
+  font-size: 1.25rem/1 var(--sans); padding: .25rem .45rem; border-radius: 8px;
+}
+.mark-del:hover { color: var(--red); background: var(--paper-2); }
+.marks-empty { color: var(--muted); font-size: .92rem/1.6 var(--sans); }
+
+.text sup.v.marked::after {
+  content: ""; display: inline-block; width: .42em; height: .42em; border-radius: 50%;
+  background: var(--mk, var(--red)); margin-left: .25em; vertical-align: .12em;
+}
+.text sup.v.marked.c0 { --mk: var(--mk-c0); } .text sup.v.marked.c1 { --mk: var(--mk-c1); }
+.text sup.v.marked.c2 { --mk: var(--mk-c2); } .text sup.v.marked.c3 { --mk: var(--mk-c3); }
+.text sup.v.marked.c4 { --mk: var(--mk-c4); } .text sup.v.marked.c5 { --mk: var(--mk-c5); }
+.text sup.v.marked.c6 { --mk: var(--mk-c6); } .text sup.v.marked.c7 { --mk: var(--mk-c7); }
+.text sup.v.marked.c8 { --mk: var(--mk-c8); } .text sup.v.marked.c9 { --mk: var(--mk-c9); }
 
 /* ------------------------------------------------ prose (history, study, about) */
 .prose { font: 1.12rem/1.75 var(--serif); color: var(--ink); }
