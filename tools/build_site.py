@@ -398,6 +398,12 @@ def build_book(path, meta, body, short, slug):
                 entries.append([pid, chap_label, plain(text)])
     if section_open:
         out.append("</section>")
+    # Translation notes join the search index, so variant spellings and
+    # cross-references tucked inside notes are discoverable like any verse.
+    for n, t in notes:
+        txt = plain(t)
+        if txt:
+            entries.append([f"fn{n}", "Translation note", txt])
     foot = ""
     if notes:
         items = []

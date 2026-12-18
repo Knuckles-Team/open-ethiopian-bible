@@ -231,8 +231,12 @@
     var hl = new URLSearchParams(location.search).get("hl");
     if (hl && location.hash) {
       var target = document.getElementById(location.hash.slice(1));
-      var para = target && (target.tagName === "P" ? target : target.closest("p"));
-      if (para) markIn(para, hl);
+      if (target) {
+        var det = target.closest("details");
+        if (det && !det.open) { det.open = true; target.scrollIntoView({ block: "center" }); }
+        var para = target.tagName === "P" ? target : target.closest("p, li, blockquote");
+        if (para) markIn(para, hl);
+      }
     }
   }
   function markIn(el, term) {

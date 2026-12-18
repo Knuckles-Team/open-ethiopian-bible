@@ -51,6 +51,11 @@ class TestBookParsing(unittest.TestCase):
         self.assertIn('href="#fn1"', html)
         self.assertIn('id="fn1"', notes)
 
+    def test_footnotes_are_search_indexed(self):
+        _, _, entries, _ = self.build(
+            "## Chapter 1\n\n**1** Text.[^1]\n\n[^1]: 1:1 Some editions read “Remphan”.\n")
+        self.assertIn(["fn1", "Translation note", "1:1 Some editions read “Remphan”."], entries)
+
     def test_pseudo_chapter_lines(self):
         _, nav, _, _ = self.build("Chapter IV.--A title here.\n\nText.\n")
         self.assertEqual(nav[0]["id"], "c4")
@@ -149,6 +154,23 @@ class TestFullBuild(unittest.TestCase):
             page = f.read()
         self.assertIn("<blockquote", page)
         self.assertIn("Moloch", page)
+
+    def test_translation_notes_are_searchable(self):
+        # variant name spellings hidden in notes must be findable: the
+        # Acts 7:43 note carries "Remphan", the Amos 5:26 note the chain
+        with open(os.path.join(self.out, "data", "text", "acts.json"), encoding="utf-8") as f:
+            rows = json.load(f)
+        note_rows = [r for r in rows if r[0].startswith("fn")]
+        self.assertTrue(note_rows)
+        joined = " ".join(r[2] for r in note_rows)
+        self.assertIn("Remphan", joined)
+        self.assertIn("Kiyyun", joined)
+        with open(os.path.join(self.out, "data", "text", "amos.json"), encoding="utf-8") as f:
+            amos_rows = json.load(f)
+        self.assertTrue(any(r[0] == "fn1" for r in amos_rows))
+        with open(os.path.join(self.out, "read", "acts.html"), encoding="utf-8") as f:
+            page = f.read()
+        self.assertIn('id="fn15"', page)  # the new note kept sequential numbering
 
     def test_book_switcher_on_every_reader_page(self):
         for b in self.books:

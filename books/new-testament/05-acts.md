@@ -7,7 +7,7 @@ ethiopian_canon: "included"
 text_source: "based on the World English Bible (public domain), via the swvincent/BibleInJson dataset (Unlicense)"
 license: "Public domain"
 chapters: 28
-words: 24024
+words: 24054
 ---
 
 # The Acts of the Apostles
@@ -183,7 +183,7 @@ She said, “Yes, for so much.”
 > ‘Did you offer to me slain animals and sacrifices  
 > &emsp;forty years in the wilderness, O house of Israel?  
 > **43** You took up the tabernacle of Moloch,  
-> &emsp;the star of your god Rephan,  
+> &emsp;the star of your god Rephan,[^15]  
 > the figures which you made to worship,  
 > &emsp;so I will carry you away beyond Babylon.’
 
@@ -234,7 +234,7 @@ She said, “Yes, for so much.”
 
 **35** Philip opened his mouth, and beginning from this Scripture, preached to him about Jesus. **36** As they went on the way, they came to some water; and the eunuch said, “Behold, here is water. What is keeping me from being baptized?”
 
-**37** [^15] **38** He commanded the chariot to stand still, and they both went down into the water, both Philip and the eunuch, and he baptized him.
+**37** [^16] **38** He commanded the chariot to stand still, and they both went down into the water, both Philip and the eunuch, and he baptized him.
 
 **39** When they came up out of the water, the Spirit of the Lord caught Philip away, and the eunuch didn’t see him any more, for he went on his way rejoicing. **40** But Philip was found at Azotus. Passing through, he preached the Good News to all the cities until he came to Caesarea.
 
@@ -244,7 +244,7 @@ She said, “Yes, for so much.”
 
 **5** He said, “Who are you, Lord?”
 
-The Lord said, “I am Jesus, whom you are persecuting.[^16] **6** But[^17] rise up and enter into the city, then you will be told what you must do.”
+The Lord said, “I am Jesus, whom you are persecuting.[^17] **6** But[^18] rise up and enter into the city, then you will be told what you must do.”
 
 **7** The men who traveled with him stood speechless, hearing the sound, but seeing no one. **8** Saul arose from the ground, and when his eyes were opened, he saw no one. They led him by the hand and brought him into Damascus. **9** He was without sight for three days, and neither ate nor drank.
 
@@ -252,7 +252,7 @@ The Lord said, “I am Jesus, whom you are persecuting.[^16] **6** But[^17] rise
 
 He said, “Behold, it’s me, Lord.”
 
-**11** The Lord said to him, “Arise and go to the street which is called Straight, and inquire in the house of Judah[^18] for one named Saul, a man of Tarsus. For behold, he is praying, **12** and in a vision he has seen a man named Ananias coming in and laying his hands on him, that he might receive his sight.”
+**11** The Lord said to him, “Arise and go to the street which is called Straight, and inquire in the house of Judah[^19] for one named Saul, a man of Tarsus. For behold, he is praying, **12** and in a vision he has seen a man named Ananias coming in and laying his hands on him, that he might receive his sight.”
 
 **13** But Ananias answered, “Lord, I have heard from many about this man, how much evil he did to your saints at Jerusalem. **14** Here he has authority from the chief priests to bind all who call on your name.”
 
@@ -264,21 +264,21 @@ Saul stayed several days with the disciples who were at Damascus. **20** Immedia
 
 **22** But Saul increased more in strength, and confounded the Jews who lived at Damascus, proving that this is the Christ. **23** When many days were fulfilled, the Jews conspired together to kill him, **24** but their plot became known to Saul. They watched the gates both day and night that they might kill him, **25** but his disciples took him by night and let him down through the wall, lowering him in a basket.
 
-**26** When Saul had come to Jerusalem, he tried to join himself to the disciples; but they were all afraid of him, not believing that he was a disciple. **27** But Barnabas took him and brought him to the apostles, and declared to them how he had seen the Lord on the way, and that he had spoken to him, and how at Damascus he had preached boldly in the name of Jesus. **28** He was with them entering into[^19] Jerusalem, **29** preaching boldly in the name of the Lord Jesus.[^20] He spoke and disputed against the Hellenists,[^21] but they were seeking to kill him. **30** When the brothers[^22] knew it, they brought him down to Caesarea and sent him off to Tarsus.
+**26** When Saul had come to Jerusalem, he tried to join himself to the disciples; but they were all afraid of him, not believing that he was a disciple. **27** But Barnabas took him and brought him to the apostles, and declared to them how he had seen the Lord on the way, and that he had spoken to him, and how at Damascus he had preached boldly in the name of Jesus. **28** He was with them entering into[^20] Jerusalem, **29** preaching boldly in the name of the Lord Jesus.[^21] He spoke and disputed against the Hellenists,[^22] but they were seeking to kill him. **30** When the brothers[^23] knew it, they brought him down to Caesarea and sent him off to Tarsus.
 
 **31** So the assemblies throughout all Judea, Galilee, and Samaria had peace and were built up. They were multiplied, walking in the fear of the Lord and in the comfort of the Holy Spirit.
 
 **32** As Peter went throughout all those parts, he came down also to the saints who lived at Lydda. **33** There he found a certain man named Aeneas, who had been bedridden for eight years because he was paralyzed. **34** Peter said to him, “Aeneas, Jesus Christ heals you. Get up and make your bed!” Immediately he arose. **35** All who lived at Lydda and in Sharon saw him, and they turned to the Lord.
 
-**36** Now there was at Joppa a certain disciple named Tabitha, which when translated means Dorcas.[^23] This woman was full of good works and acts of mercy which she did. **37** In those days, she became sick and died. When they had washed her, they laid her in an upper room. **38** As Lydda was near Joppa, the disciples, hearing that Peter was there, sent two men[^24] to him, imploring him not to delay in coming to them. **39** Peter got up and went with them. When he had come, they brought him into the upper room. All the widows stood by him weeping, and showing the tunics and other garments which Dorcas had made while she was with them. **40** Peter sent them all out, and knelt down and prayed. Turning to the body, he said, “Tabitha, get up!” She opened her eyes, and when she saw Peter, she sat up. **41** He gave her his hand and raised her up. Calling the saints and widows, he presented her alive. **42** This became known throughout all Joppa, and many believed in the Lord. **43** He stayed many days in Joppa with a tanner named Simon.
+**36** Now there was at Joppa a certain disciple named Tabitha, which when translated means Dorcas.[^24] This woman was full of good works and acts of mercy which she did. **37** In those days, she became sick and died. When they had washed her, they laid her in an upper room. **38** As Lydda was near Joppa, the disciples, hearing that Peter was there, sent two men[^25] to him, imploring him not to delay in coming to them. **39** Peter got up and went with them. When he had come, they brought him into the upper room. All the widows stood by him weeping, and showing the tunics and other garments which Dorcas had made while she was with them. **40** Peter sent them all out, and knelt down and prayed. Turning to the body, he said, “Tabitha, get up!” She opened her eyes, and when she saw Peter, she sat up. **41** He gave her his hand and raised her up. Calling the saints and widows, he presented her alive. **42** This became known throughout all Joppa, and many believed in the Lord. **43** He stayed many days in Joppa with a tanner named Simon.
 
 ## Chapter 10
 
-**1** Now there was a certain man in Caesarea, Cornelius by name, a centurion of what was called the Italian Regiment, **2** a devout man, and one who feared God with all his house, who gave gifts for the needy generously to the people, and always prayed to God. **3** At about the ninth hour of the day,[^25] he clearly saw in a vision an angel of God coming to him and saying to him, “Cornelius!”
+**1** Now there was a certain man in Caesarea, Cornelius by name, a centurion of what was called the Italian Regiment, **2** a devout man, and one who feared God with all his house, who gave gifts for the needy generously to the people, and always prayed to God. **3** At about the ninth hour of the day,[^26] he clearly saw in a vision an angel of God coming to him and saying to him, “Cornelius!”
 
 **4** He, fastening his eyes on him and being frightened, said, “What is it, Lord?”
 
-He said to him, “Your prayers and your gifts to the needy have gone up for a memorial before God. **5** Now send men to Joppa, and get Simon, who is also called Peter. **6** He is staying with a tanner named Simon, whose house is by the seaside.[^26]
+He said to him, “Your prayers and your gifts to the needy have gone up for a memorial before God. **5** Now send men to Joppa, and get Simon, who is also called Peter. **6** He is staying with a tanner named Simon, whose house is by the seaside.[^27]
 
 **7** When the angel who spoke to him had departed, Cornelius called two of his household servants and a devout soldier of those who waited on him continually. **8** Having explained everything to them, he sent them to Joppa.
 
@@ -288,7 +288,7 @@ He said to him, “Your prayers and your gifts to the needy have gone up for a m
 
 **15** A voice came to him again the second time, “What God has cleansed, you must not call unclean.” **16** This was done three times, and immediately the thing was received up into heaven.
 
-**17** Now while Peter was very perplexed in himself what the vision which he had seen might mean, behold, the men who were sent by Cornelius, having made inquiry for Simon’s house, stood before the gate, **18** and called and asked whether Simon, who was also called Peter, was lodging there. **19** While Peter was pondering the vision, the Spirit said to him, “Behold, three[^27] men seek you. **20** But arise, get down, and go with them, doubting nothing; for I have sent them.”
+**17** Now while Peter was very perplexed in himself what the vision which he had seen might mean, behold, the men who were sent by Cornelius, having made inquiry for Simon’s house, stood before the gate, **18** and called and asked whether Simon, who was also called Peter, was lodging there. **19** While Peter was pondering the vision, the Spirit said to him, “Behold, three[^28] men seek you. **20** But arise, get down, and go with them, doubting nothing; for I have sent them.”
 
 **21** Peter went down to the men, and said, “Behold, I am he whom you seek. Why have you come?”
 
@@ -296,9 +296,9 @@ He said to him, “Your prayers and your gifts to the needy have gone up for a m
 
 On the next day Peter arose and went out with them, and some of the brothers from Joppa accompanied him. **24** On the next day they entered into Caesarea. Cornelius was waiting for them, having called together his relatives and his near friends. **25** When Peter entered, Cornelius met him, fell down at his feet, and worshiped him. **26** But Peter raised him up, saying, “Stand up! I myself am also a man.” **27** As he talked with him, he went in and found many gathered together. **28** He said to them, “You yourselves know how it is an unlawful thing for a man who is a Jew to join himself or come to one of another nation, but God has shown me that I shouldn’t call any man unholy or unclean. **29** Therefore I also came without complaint when I was sent for. I ask therefore, why did you send for me?”
 
-**30** Cornelius said, “Four days ago, I was fasting until this hour; and at the ninth hour,[^28] I prayed in my house, and behold, a man stood before me in bright clothing **31** and said, ‘Cornelius, your prayer is heard, and your gifts to the needy are remembered in the sight of God. **32** Send therefore to Joppa and summon Simon, who is also called Peter. He is staying in the house of a tanner named Simon, by the seaside. When he comes, he will speak to you.’ **33** Therefore I sent to you at once, and it was good of you to come. Now therefore we are all here present in the sight of God to hear all things that have been commanded you by God.”
+**30** Cornelius said, “Four days ago, I was fasting until this hour; and at the ninth hour,[^29] I prayed in my house, and behold, a man stood before me in bright clothing **31** and said, ‘Cornelius, your prayer is heard, and your gifts to the needy are remembered in the sight of God. **32** Send therefore to Joppa and summon Simon, who is also called Peter. He is staying in the house of a tanner named Simon, by the seaside. When he comes, he will speak to you.’ **33** Therefore I sent to you at once, and it was good of you to come. Now therefore we are all here present in the sight of God to hear all things that have been commanded you by God.”
 
-**34** Peter opened his mouth and said, “Truly I perceive that God doesn’t show favoritism; **35** but in every nation he who fears him and works righteousness is acceptable to him. **36** The word which he sent to the children of Israel, preaching good news of peace by Jesus Christ—he is Lord of all— **37** you yourselves know what happened, which was proclaimed throughout all Judea, beginning from Galilee, after the baptism which John preached; **38** how God anointed Jesus of Nazareth with the Holy Spirit and with power, who went about doing good and healing all who were oppressed by the devil, for God was with him. **39** We are witnesses of everything he did both in the country of the Jews and in Jerusalem; whom they also[^29] killed, hanging him on a tree. **40** God raised him up the third day and gave him to be revealed, **41** not to all the people, but to witnesses who were chosen before by God, to us, who ate and drank with him after he rose from the dead. **42** He commanded us to preach to the people and to testify that this is he who is appointed by God as the Judge of the living and the dead. **43** All the prophets testify about him, that through his name everyone who believes in him will receive remission of sins.”
+**34** Peter opened his mouth and said, “Truly I perceive that God doesn’t show favoritism; **35** but in every nation he who fears him and works righteousness is acceptable to him. **36** The word which he sent to the children of Israel, preaching good news of peace by Jesus Christ—he is Lord of all— **37** you yourselves know what happened, which was proclaimed throughout all Judea, beginning from Galilee, after the baptism which John preached; **38** how God anointed Jesus of Nazareth with the Holy Spirit and with power, who went about doing good and healing all who were oppressed by the devil, for God was with him. **39** We are witnesses of everything he did both in the country of the Jews and in Jerusalem; whom they also[^30] killed, hanging him on a tree. **40** God raised him up the third day and gave him to be revealed, **41** not to all the people, but to witnesses who were chosen before by God, to us, who ate and drank with him after he rose from the dead. **42** He commanded us to preach to the people and to testify that this is he who is appointed by God as the Judge of the living and the dead. **43** All the prophets testify about him, that through his name everyone who believes in him will receive remission of sins.”
 
 **44** While Peter was still speaking these words, the Holy Spirit fell on all those who heard the word. **45** They of the circumcision who believed were amazed, as many as came with Peter, because the gift of the Holy Spirit was also poured out on the Gentiles. **46** For they heard them speaking in other languages and magnifying God.
 
@@ -306,13 +306,13 @@ Then Peter answered, **47** “Can anyone forbid these people from being baptize
 
 ## Chapter 11
 
-**1** Now the apostles and the brothers[^30] who were in Judea heard that the Gentiles had also received the word of God. **2** When Peter had come up to Jerusalem, those who were of the circumcision contended with him, **3** saying, “You went in to uncircumcised men and ate with them!”
+**1** Now the apostles and the brothers[^31] who were in Judea heard that the Gentiles had also received the word of God. **2** When Peter had come up to Jerusalem, those who were of the circumcision contended with him, **3** saying, “You went in to uncircumcised men and ate with them!”
 
 **4** But Peter began, and explained to them in order, saying, **5** “I was in the city of Joppa praying, and in a trance I saw a vision: a certain container descending, like it was a great sheet let down from heaven by four corners. It came as far as me. **6** When I had looked intently at it, I considered, and saw the four-footed animals of the earth, wild animals, creeping things, and birds of the sky. **7** I also heard a voice saying to me, ‘Rise, Peter, kill and eat!’ **8** But I said, ‘Not so, Lord, for nothing unholy or unclean has ever entered into my mouth.’ **9** But a voice answered me the second time out of heaven, ‘What God has cleansed, don’t you call unclean.’ **10** This was done three times, and all were drawn up again into heaven. **11** Behold, immediately three men stood before the house where I was, having been sent from Caesarea to me. **12** The Spirit told me to go with them without discriminating. These six brothers also accompanied me, and we entered into the man’s house. **13** He told us how he had seen the angel standing in his house and saying to him, ‘Send to Joppa and get Simon, who is called Peter, **14** who will speak to you words by which you will be saved, you and all your house.’ **15** As I began to speak, the Holy Spirit fell on them, even as on us at the beginning. **16** I remembered the word of the Lord, how he said, ‘John indeed baptized in water, but you will be baptized in the Holy Spirit.’ **17** If then God gave to them the same gift as us when we believed in the Lord Jesus Christ, who was I, that I could withstand God?”
 
 **18** When they heard these things, they held their peace and glorified God, saying, “Then God has also granted to the Gentiles repentance to life!”
 
-**19** They therefore who were scattered abroad by the oppression that arose about Stephen traveled as far as Phoenicia, Cyprus, and Antioch, speaking the word to no one except to Jews only. **20** But there were some of them, men of Cyprus and Cyrene, who, when they had come to Antioch, spoke to the Hellenists,[^31] preaching the Lord Jesus. **21** The hand of the Lord was with them, and a great number believed and turned to the Lord. **22** The report concerning them came to the ears of the assembly which was in Jerusalem. They sent out Barnabas to go as far as Antioch, **23** who, when he had come, and had seen the grace of God, was glad. He exhorted them all, that with purpose of heart they should remain near to the Lord. **24** For he was a good man, and full of the Holy Spirit and of faith, and many people were added to the Lord.
+**19** They therefore who were scattered abroad by the oppression that arose about Stephen traveled as far as Phoenicia, Cyprus, and Antioch, speaking the word to no one except to Jews only. **20** But there were some of them, men of Cyprus and Cyrene, who, when they had come to Antioch, spoke to the Hellenists,[^32] preaching the Lord Jesus. **21** The hand of the Lord was with them, and a great number believed and turned to the Lord. **22** The report concerning them came to the ears of the assembly which was in Jerusalem. They sent out Barnabas to go as far as Antioch, **23** who, when he had come, and had seen the grace of God, was glad. He exhorted them all, that with purpose of heart they should remain near to the Lord. **24** For he was a good man, and full of the Holy Spirit and of faith, and many people were added to the Lord.
 
 **25** Barnabas went out to Tarsus to look for Saul. **26** When he had found him, he brought him to Antioch. For a whole year they were gathered together with the assembly, and taught many people. The disciples were first called Christians in Antioch.
 
@@ -332,7 +332,7 @@ Then Peter answered, **47** “Can anyone forbid these people from being baptize
 
 **20** Now Herod was very angry with the people of Tyre and Sidon. They came with one accord to him and, having made Blastus, the king’s personal aide, their friend, they asked for peace, because their country depended on the king’s country for food. **21** On an appointed day, Herod dressed himself in royal clothing, sat on the throne, and gave a speech to them. **22** The people shouted, “The voice of a god, and not of a man!” **23** Immediately an angel of the Lord struck him, because he didn’t give God the glory. Then he was eaten by worms and died.
 
-**24** But the word of God grew and multiplied. **25** Barnabas and Saul returned to[^32] Jerusalem when they had fulfilled their service, also taking with them John who was called Mark.
+**24** But the word of God grew and multiplied. **25** Barnabas and Saul returned to[^33] Jerusalem when they had fulfilled their service, also taking with them John who was called Mark.
 
 ## Chapter 13
 
@@ -344,14 +344,14 @@ Immediately a mist and darkness fell on him. He went around seeking someone to l
 
 **13** Now Paul and his company set sail from Paphos and came to Perga in Pamphylia. John departed from them and returned to Jerusalem. **14** But they, passing on from Perga, came to Antioch of Pisidia. They went into the synagogue on the Sabbath day and sat down. **15** After the reading of the law and the prophets, the rulers of the synagogue sent to them, saying, “Brothers, if you have any word of exhortation for the people, speak.”
 
-**16** Paul stood up, and gesturing with his hand said, “Men of Israel, and you who fear God, listen. **17** The God of this people[^33] chose our fathers, and exalted the people when they stayed as aliens in the land of Egypt, and with an uplifted arm, he led them out of it. **18** For a period of about forty years he put up with them in the wilderness. **19** When he had destroyed seven nations in the land of Canaan, he gave them their land for an inheritance for about four hundred fifty years. **20** After these things, he gave them judges until Samuel the prophet. **21** Afterward they asked for a king, and God gave to them Saul the son of Kish, a man of the tribe of Benjamin, for forty years. **22** When he had removed him, he raised up David to be their king, to whom he also testified, ‘I have found David the son of Jesse, a man after my heart, who will do all my will.’ **23** From this man’s offspring, God has brought salvation[^34] to Israel according to his promise, **24** before his coming, when John had first preached the baptism of repentance to Israel.[^35] **25** As John was fulfilling his course, he said, ‘What do you suppose that I am? I am not he. But behold, one comes after me, the sandals of whose feet I am not worthy to untie.’
+**16** Paul stood up, and gesturing with his hand said, “Men of Israel, and you who fear God, listen. **17** The God of this people[^34] chose our fathers, and exalted the people when they stayed as aliens in the land of Egypt, and with an uplifted arm, he led them out of it. **18** For a period of about forty years he put up with them in the wilderness. **19** When he had destroyed seven nations in the land of Canaan, he gave them their land for an inheritance for about four hundred fifty years. **20** After these things, he gave them judges until Samuel the prophet. **21** Afterward they asked for a king, and God gave to them Saul the son of Kish, a man of the tribe of Benjamin, for forty years. **22** When he had removed him, he raised up David to be their king, to whom he also testified, ‘I have found David the son of Jesse, a man after my heart, who will do all my will.’ **23** From this man’s offspring, God has brought salvation[^35] to Israel according to his promise, **24** before his coming, when John had first preached the baptism of repentance to Israel.[^36] **25** As John was fulfilling his course, he said, ‘What do you suppose that I am? I am not he. But behold, one comes after me, the sandals of whose feet I am not worthy to untie.’
 
 **26** “Brothers, children of the stock of Abraham, and those among you who fear God, the word of this salvation is sent out to you. **27** For those who dwell in Jerusalem, and their rulers, because they didn’t know him, nor the voices of the prophets which are read every Sabbath, fulfilled them by condemning him. **28** Though they found no cause for death, they still asked Pilate to have him killed. **29** When they had fulfilled all things that were written about him, they took him down from the tree and laid him in a tomb. **30** But God raised him from the dead, **31** and he was seen for many days by those who came up with him from Galilee to Jerusalem, who are his witnesses to the people. **32** We bring you good news of the promise made to the fathers, **33** that God has fulfilled this to us, their children, in that he raised up Jesus. As it is also written in the second psalm,
 
 > ‘You are my Son.  
 > &emsp;Today I have become your father.’
 
-**34** “Concerning that he raised him up from the dead, now no more to return to corruption, he has spoken thus: ‘I will give you the holy and sure blessings of David.’ **35** Therefore he says also in another psalm, ‘You will not allow your Holy One to see decay.’ **36** For David, after he had in his own generation served the counsel of God, fell asleep, was laid with his fathers, and saw decay. **37** But he whom God raised up saw no decay. **38** Be it known to you therefore, brothers,[^36] that through this man is proclaimed to you remission of sins; **39** and by him everyone who believes is justified from all things, from which you could not be justified by the law of Moses. **40** Beware therefore, lest that come on you which is spoken in the prophets:
+**34** “Concerning that he raised him up from the dead, now no more to return to corruption, he has spoken thus: ‘I will give you the holy and sure blessings of David.’ **35** Therefore he says also in another psalm, ‘You will not allow your Holy One to see decay.’ **36** For David, after he had in his own generation served the counsel of God, fell asleep, was laid with his fathers, and saw decay. **37** But he whom God raised up saw no decay. **38** Be it known to you therefore, brothers,[^37] that through this man is proclaimed to you remission of sins; **39** and by him everyone who believes is justified from all things, from which you could not be justified by the law of Moses. **40** Beware therefore, lest that come on you which is spoken in the prophets:
 
 > **41** ‘Behold, you scoffers!  
 > &emsp;Wonder and perish,  
@@ -371,11 +371,11 @@ Immediately a mist and darkness fell on him. He went around seeking someone to l
 
 ## Chapter 14
 
-**1** In Iconium, they entered together into the synagogue of the Jews, and so spoke that a great multitude both of Jews and of Greeks believed. **2** But the disbelieving[^37] Jews stirred up and embittered the souls of the Gentiles against the brothers. **3** Therefore they stayed there a long time, speaking boldly in the Lord, who testified to the word of his grace, granting signs and wonders to be done by their hands. **4** But the multitude of the city was divided. Part sided with the Jews and part with the apostles. **5** When some of both the Gentiles and the Jews, with their rulers, made a violent attempt to mistreat and stone them, **6** they became aware of it and fled to the cities of Lycaonia, Lystra, Derbe, and the surrounding region. **7** There they preached the Good News.
+**1** In Iconium, they entered together into the synagogue of the Jews, and so spoke that a great multitude both of Jews and of Greeks believed. **2** But the disbelieving[^38] Jews stirred up and embittered the souls of the Gentiles against the brothers. **3** Therefore they stayed there a long time, speaking boldly in the Lord, who testified to the word of his grace, granting signs and wonders to be done by their hands. **4** But the multitude of the city was divided. Part sided with the Jews and part with the apostles. **5** When some of both the Gentiles and the Jews, with their rulers, made a violent attempt to mistreat and stone them, **6** they became aware of it and fled to the cities of Lycaonia, Lystra, Derbe, and the surrounding region. **7** There they preached the Good News.
 
 **8** At Lystra a certain man sat, impotent in his feet, a cripple from his mother’s womb, who never had walked. **9** He was listening to Paul speaking, who, fastening eyes on him and seeing that he had faith to be made whole, **10** said with a loud voice, “Stand upright on your feet!” He leaped up and walked. **11** When the multitude saw what Paul had done, they lifted up their voice, saying in the language of Lycaonia, “The gods have come down to us in the likeness of men!” **12** They called Barnabas “Jupiter”, and Paul “Mercury”, because he was the chief speaker. **13** The priest of Jupiter, whose temple was in front of their city, brought oxen and garlands to the gates, and would have made a sacrifice along with the multitudes.
 
-**14** But when the apostles, Barnabas and Paul, heard of it, they tore their clothes and sprang into the multitude, crying out, **15** “Men, why are you doing these things? We also are men of the same nature as you, and bring you good news, that you should turn from these vain things to the living God, who made the sky, the earth, the sea, and all that is in them; **16** who in the generations gone by allowed all the nations to walk in their own ways. **17** Yet he didn’t leave himself without witness, in that he did good and gave you[^38] rains from the sky and fruitful seasons, filling our hearts with food and gladness.”
+**14** But when the apostles, Barnabas and Paul, heard of it, they tore their clothes and sprang into the multitude, crying out, **15** “Men, why are you doing these things? We also are men of the same nature as you, and bring you good news, that you should turn from these vain things to the living God, who made the sky, the earth, the sea, and all that is in them; **16** who in the generations gone by allowed all the nations to walk in their own ways. **17** Yet he didn’t leave himself without witness, in that he did good and gave you[^39] rains from the sky and fruitful seasons, filling our hearts with food and gladness.”
 
 **18** Even saying these things, they hardly stopped the multitudes from making a sacrifice to them. **19** But some Jews from Antioch and Iconium came there, and having persuaded the multitudes, they stoned Paul and dragged him out of the city, supposing that he was dead.
 
@@ -387,11 +387,11 @@ Immediately a mist and darkness fell on him. He went around seeking someone to l
 
 ## Chapter 15
 
-**1** Some men came down from Judea and taught the brothers,[^39] “Unless you are circumcised after the custom of Moses, you can’t be saved.” **2** Therefore when Paul and Barnabas had no small discord and discussion with them, they appointed Paul, Barnabas, and some others of them to go up to Jerusalem to the apostles and elders about this question. **3** They, being sent on their way by the assembly, passed through both Phoenicia and Samaria, declaring the conversion of the Gentiles. They caused great joy to all the brothers. **4** When they had come to Jerusalem, they were received by the assembly and the apostles and the elders, and they reported everything that God had done with them.
+**1** Some men came down from Judea and taught the brothers,[^40] “Unless you are circumcised after the custom of Moses, you can’t be saved.” **2** Therefore when Paul and Barnabas had no small discord and discussion with them, they appointed Paul, Barnabas, and some others of them to go up to Jerusalem to the apostles and elders about this question. **3** They, being sent on their way by the assembly, passed through both Phoenicia and Samaria, declaring the conversion of the Gentiles. They caused great joy to all the brothers. **4** When they had come to Jerusalem, they were received by the assembly and the apostles and the elders, and they reported everything that God had done with them.
 
 **5** But some of the sect of the Pharisees who believed rose up, saying, “It is necessary to circumcise them, and to command them to keep the law of Moses.”
 
-**6** The apostles and the elders were gathered together to see about this matter. **7** When there had been much discussion, Peter rose up and said to them, “Brothers, you know that a good while ago God made a choice among you that by my mouth the nations should hear the word of the Good News and believe. **8** God, who knows the heart, testified about them, giving them the Holy Spirit, just like he did to us. **9** He made no distinction between us and them, cleansing their hearts by faith. **10** Now therefore why do you tempt God, that you should put a yoke on the neck of the disciples which neither our fathers nor we were able to bear? **11** But we believe that we are saved through the grace of the Lord Jesus,[^40] just as they are.”
+**6** The apostles and the elders were gathered together to see about this matter. **7** When there had been much discussion, Peter rose up and said to them, “Brothers, you know that a good while ago God made a choice among you that by my mouth the nations should hear the word of the Good News and believe. **8** God, who knows the heart, testified about them, giving them the Holy Spirit, just like he did to us. **9** He made no distinction between us and them, cleansing their hearts by faith. **10** Now therefore why do you tempt God, that you should put a yoke on the neck of the disciples which neither our fathers nor we were able to bear? **11** But we believe that we are saved through the grace of the Lord Jesus,[^41] just as they are.”
 
 **12** All the multitude kept silence, and they listened to Barnabas and Paul reporting what signs and wonders God had done among the nations through them. **13** After they were silent, James answered, “Brothers, listen to me. **14** Simeon has reported how God first visited the nations to take out of them a people for his name. **15** This agrees with the words of the prophets. As it is written,
 
@@ -404,11 +404,11 @@ Immediately a mist and darkness fell on him. He went around seeking someone to l
 
 **18** “All of God’s works are known to him from eternity. **19** Therefore my judgment is that we don’t trouble those from among the Gentiles who turn to God, **20** but that we write to them that they abstain from the pollution of idols, from sexual immorality, from what is strangled, and from blood. **21** For Moses from generations of old has in every city those who preach him, being read in the synagogues every Sabbath.”
 
-**22** Then it seemed good to the apostles and the elders, with the whole assembly, to choose men out of their company, and send them to Antioch with Paul and Barnabas: Judas called Barsabbas, and Silas, chief men among the brothers.[^41] **23** They wrote these things by their hand:
+**22** Then it seemed good to the apostles and the elders, with the whole assembly, to choose men out of their company, and send them to Antioch with Paul and Barnabas: Judas called Barsabbas, and Silas, chief men among the brothers.[^42] **23** They wrote these things by their hand:
 
 “The apostles, the elders, and the brothers, to the brothers who are of the Gentiles in Antioch, Syria, and Cilicia: greetings. **24** Because we have heard that some who went out from us have troubled you with words, unsettling your souls, saying, ‘You must be circumcised and keep the law,’ to whom we gave no commandment; **25** it seemed good to us, having come to one accord, to choose out men and send them to you with our beloved Barnabas and Paul, **26** men who have risked their lives for the name of our Lord Jesus Christ. **27** We have sent therefore Judas and Silas, who themselves will also tell you the same things by word of mouth. **28** For it seemed good to the Holy Spirit, and to us, to lay no greater burden on you than these necessary things: **29** that you abstain from things sacrificed to idols, from blood, from things strangled, and from sexual immorality, from which if you keep yourselves, it will be well with you. Farewell.”
 
-**30** So, when they were sent off, they came to Antioch. Having gathered the multitude together, they delivered the letter. **31** When they had read it, they rejoiced over the encouragement. **32** Judas and Silas, also being prophets themselves, encouraged the brothers with many words and strengthened them. **33** After they had spent some time there, they were dismissed in peace from the brothers to the apostles. **34** [^42] **35** But Paul and Barnabas stayed in Antioch, teaching and preaching the word of the Lord, with many others also.
+**30** So, when they were sent off, they came to Antioch. Having gathered the multitude together, they delivered the letter. **31** When they had read it, they rejoiced over the encouragement. **32** Judas and Silas, also being prophets themselves, encouraged the brothers with many words and strengthened them. **33** After they had spent some time there, they were dismissed in peace from the brothers to the apostles. **34** [^43] **35** But Paul and Barnabas stayed in Antioch, teaching and preaching the word of the Lord, with many others also.
 
 **36** After some days Paul said to Barnabas, “Let’s return now and visit our brothers in every city in which we proclaimed the word of the Lord, to see how they are doing.” **37** Barnabas planned to take John, who was called Mark, with them also. **38** But Paul didn’t think that it was a good idea to take with them someone who had withdrawn from them in Pamphylia, and didn’t go with them to do the work. **39** Then the contention grew so sharp that they separated from each other. Barnabas took Mark with him and sailed away to Cyprus, **40** but Paul chose Silas and went out, being commended by the brothers to the grace of God. **41** He went through Syria and Cilicia, strengthening the assemblies.
 
@@ -446,13 +446,13 @@ But Paul, becoming greatly annoyed, turned and said to the spirit, “I command 
 
 **1** Now when they had passed through Amphipolis and Apollonia, they came to Thessalonica, where there was a Jewish synagogue. **2** Paul, as was his custom, went in to them; and for three Sabbath days reasoned with them from the Scriptures, **3** explaining and demonstrating that the Christ had to suffer and rise again from the dead, and saying, “This Jesus, whom I proclaim to you, is the Christ.”
 
-**4** Some of them were persuaded and joined Paul and Silas: of the devout Greeks a great multitude, and not a few of the chief women. **5** But the unpersuaded Jews took along[^43] some wicked men from the marketplace and gathering a crowd, set the city in an uproar. Assaulting the house of Jason, they sought to bring them out to the people. **6** When they didn’t find them, they dragged Jason and certain brothers[^44] before the rulers of the city, crying, “These who have turned the world upside down have come here also, **7** whom Jason has received. These all act contrary to the decrees of Caesar, saying that there is another king, Jesus!” **8** The multitude and the rulers of the city were troubled when they heard these things. **9** When they had taken security from Jason and the rest, they let them go.
+**4** Some of them were persuaded and joined Paul and Silas: of the devout Greeks a great multitude, and not a few of the chief women. **5** But the unpersuaded Jews took along[^44] some wicked men from the marketplace and gathering a crowd, set the city in an uproar. Assaulting the house of Jason, they sought to bring them out to the people. **6** When they didn’t find them, they dragged Jason and certain brothers[^45] before the rulers of the city, crying, “These who have turned the world upside down have come here also, **7** whom Jason has received. These all act contrary to the decrees of Caesar, saying that there is another king, Jesus!” **8** The multitude and the rulers of the city were troubled when they heard these things. **9** When they had taken security from Jason and the rest, they let them go.
 
 **10** The brothers immediately sent Paul and Silas away by night to Beroea. When they arrived, they went into the Jewish synagogue.
 
 **11** Now these were more noble than those in Thessalonica, in that they received the word with all readiness of mind, examining the Scriptures daily to see whether these things were so. **12** Many of them therefore believed; also of the prominent Greek women, and not a few men. **13** But when the Jews of Thessalonica had knowledge that the word of God was proclaimed by Paul at Beroea also, they came there likewise, agitating the multitudes. **14** Then the brothers immediately sent out Paul to go as far as to the sea, and Silas and Timothy still stayed there. **15** But those who escorted Paul brought him as far as Athens. Receiving a commandment to Silas and Timothy that they should come to him very quickly, they departed.
 
-**16** Now while Paul waited for them at Athens, his spirit was provoked within him as he saw the city full of idols. **17** So he reasoned in the synagogue with the Jews and the devout persons, and in the marketplace every day with those who met him. **18** Some of the Epicurean and Stoic philosophers also[^45] were conversing with him. Some said, “What does this babbler want to say?”
+**16** Now while Paul waited for them at Athens, his spirit was provoked within him as he saw the city full of idols. **17** So he reasoned in the synagogue with the Jews and the devout persons, and in the marketplace every day with those who met him. **18** Some of the Epicurean and Stoic philosophers also[^46] were conversing with him. Some said, “What does this babbler want to say?”
 
 Others said, “He seems to be advocating foreign deities,” because he preached Jesus and the resurrection.
 
@@ -478,7 +478,7 @@ Others said, “He seems to be advocating foreign deities,” because he preache
 
 **17** Then all the Greeks seized Sosthenes, the ruler of the synagogue, and beat him before the judgment seat. Gallio didn’t care about any of these things.
 
-**18** Paul, having stayed after this many more days, took his leave of the brothers,[^46] and sailed from there for Syria, together with Priscilla and Aquila. He shaved his head in Cenchreae, for he had a vow. **19** He came to Ephesus, and he left them there; but he himself entered into the synagogue and reasoned with the Jews. **20** When they asked him to stay with them a longer time, he declined; **21** but taking his leave of them, he said, “I must by all means keep this coming feast in Jerusalem, but I will return again to you if God wills.” Then he set sail from Ephesus.
+**18** Paul, having stayed after this many more days, took his leave of the brothers,[^47] and sailed from there for Syria, together with Priscilla and Aquila. He shaved his head in Cenchreae, for he had a vow. **19** He came to Ephesus, and he left them there; but he himself entered into the synagogue and reasoned with the Jews. **20** When they asked him to stay with them a longer time, he declined; **21** but taking his leave of them, he said, “I must by all means keep this coming feast in Jerusalem, but I will return again to you if God wills.” Then he set sail from Ephesus.
 
 **22** When he had landed at Caesarea, he went up and greeted the assembly, and went down to Antioch. **23** Having spent some time there, he departed and went through the region of Galatia and Phrygia, in order, establishing all the disciples. **24** Now a certain Jew named Apollos, an Alexandrian by race, an eloquent man, came to Ephesus. He was mighty in the Scriptures. **25** This man had been instructed in the way of the Lord; and being fervent in spirit, he spoke and taught accurately the things concerning Jesus, although he knew only the baptism of John. **26** He began to speak boldly in the synagogue. But when Priscilla and Aquila heard him, they took him aside, and explained to him the way of God more accurately.
 
@@ -494,7 +494,7 @@ They said to him, “No, we haven’t even heard that there is a Holy Spirit.”
 
 They said, “Into John’s baptism.”
 
-**4** Paul said, “John indeed baptized with the baptism of repentance, saying to the people that they should believe in the one who would come after him, that is, in Christ Jesus.”[^47]
+**4** Paul said, “John indeed baptized with the baptism of repentance, saying to the people that they should believe in the one who would come after him, that is, in Christ Jesus.”[^48]
 
 **5** When they heard this, they were baptized in the name of the Lord Jesus. **6** When Paul had laid his hands on them, the Holy Spirit came on them and they spoke with other languages and prophesied. **7** They were about twelve men in all.
 
@@ -504,7 +504,7 @@ They said, “Into John’s baptism.”
 
 **11** God worked special miracles by the hands of Paul, **12** so that even handkerchiefs or aprons were carried away from his body to the sick, and the diseases departed from them, and the evil spirits went out. **13** But some of the itinerant Jews, exorcists, took on themselves to invoke over those who had the evil spirits the name of the Lord Jesus, saying, “We adjure you by Jesus whom Paul preaches.” **14** There were seven sons of one Sceva, a Jewish chief priest, who did this.
 
-**15** The evil spirit answered, “Jesus I know, and Paul I know, but who are you?” **16** The man in whom the evil spirit was leaped on them, overpowered them, and prevailed against them, so that they fled out of that house naked and wounded. **17** This became known to all, both Jews and Greeks, who lived at Ephesus. Fear fell on them all, and the name of the Lord Jesus was magnified. **18** Many also of those who had believed came, confessing and declaring their deeds. **19** Many of those who practiced magical arts brought their books together and burned them in the sight of all. They counted their price, and found it to be fifty thousand pieces of silver.[^48] **20** So the word of the Lord was growing and becoming mighty.
+**15** The evil spirit answered, “Jesus I know, and Paul I know, but who are you?” **16** The man in whom the evil spirit was leaped on them, overpowered them, and prevailed against them, so that they fled out of that house naked and wounded. **17** This became known to all, both Jews and Greeks, who lived at Ephesus. Fear fell on them all, and the name of the Lord Jesus was magnified. **18** Many also of those who had believed came, confessing and declaring their deeds. **19** Many of those who practiced magical arts brought their books together and burned them in the sight of all. They counted their price, and found it to be fifty thousand pieces of silver.[^49] **20** So the word of the Lord was growing and becoming mighty.
 
 **21** Now after these things had ended, Paul determined in the Spirit, when he had passed through Macedonia and Achaia, to go to Jerusalem, saying, “After I have been there, I must also see Rome.”
 
@@ -518,15 +518,15 @@ They said, “Into John’s baptism.”
 
 **1** After the uproar had ceased, Paul sent for the disciples, took leave of them, and departed to go into Macedonia. **2** When he had gone through those parts and had encouraged them with many words, he came into Greece. **3** When he had spent three months there, and a plot was made against him by Jews as he was about to set sail for Syria, he determined to return through Macedonia. **4** These accompanied him as far as Asia: Sopater of Beroea, Aristarchus and Secundus of the Thessalonians, Gaius of Derbe, Timothy, and Tychicus and Trophimus of Asia. **5** But these had gone ahead, and were waiting for us at Troas. **6** We sailed away from Philippi after the days of Unleavened Bread, and came to them at Troas in five days, where we stayed seven days.
 
-**7** On the first day of the week, when the disciples were gathered together to break bread, Paul talked with them, intending to depart on the next day; and continued his speech until midnight. **8** There were many lights in the upper room where we[^49] were gathered together. **9** A certain young man named Eutychus sat in the window, weighed down with deep sleep. As Paul spoke still longer, being weighed down by his sleep, he fell down from the third floor and was taken up dead. **10** Paul went down and fell upon him, and embracing him said, “Don’t be troubled, for his life is in him.”
+**7** On the first day of the week, when the disciples were gathered together to break bread, Paul talked with them, intending to depart on the next day; and continued his speech until midnight. **8** There were many lights in the upper room where we[^50] were gathered together. **9** A certain young man named Eutychus sat in the window, weighed down with deep sleep. As Paul spoke still longer, being weighed down by his sleep, he fell down from the third floor and was taken up dead. **10** Paul went down and fell upon him, and embracing him said, “Don’t be troubled, for his life is in him.”
 
 **11** When he had gone up, had broken bread and eaten, and had talked with them a long while, even until break of day, he departed. **12** They brought the boy in alive, and were greatly comforted.
 
 **13** But we, going ahead to the ship, set sail for Assos, intending to take Paul aboard there; for he had so arranged, intending himself to go by land. **14** When he met us at Assos, we took him aboard and came to Mitylene. **15** Sailing from there, we came the following day opposite Chios. The next day we touched at Samos and stayed at Trogyllium, and the day after we came to Miletus. **16** For Paul had determined to sail past Ephesus, that he might not have to spend time in Asia; for he was hastening, if it were possible for him, to be in Jerusalem on the day of Pentecost.
 
-**17** From Miletus he sent to Ephesus and called to himself the elders of the assembly. **18** When they had come to him, he said to them, “You yourselves know, from the first day that I set foot in Asia, how I was with you all the time, **19** serving the Lord with all humility, with many tears, and with trials which happened to me by the plots of the Jews; **20** how I didn’t shrink from declaring to you anything that was profitable, teaching you publicly and from house to house, **21** testifying both to Jews and to Greeks repentance toward God and faith toward our Lord Jesus.[^50] **22** Now, behold, I go bound by the Spirit to Jerusalem, not knowing what will happen to me there; **23** except that the Holy Spirit testifies in every city, saying that bonds and afflictions wait for me. **24** But these things don’t count; nor do I hold my life dear to myself, so that I may finish my race with joy, and the ministry which I received from the Lord Jesus, to fully testify to the Good News of the grace of God.
+**17** From Miletus he sent to Ephesus and called to himself the elders of the assembly. **18** When they had come to him, he said to them, “You yourselves know, from the first day that I set foot in Asia, how I was with you all the time, **19** serving the Lord with all humility, with many tears, and with trials which happened to me by the plots of the Jews; **20** how I didn’t shrink from declaring to you anything that was profitable, teaching you publicly and from house to house, **21** testifying both to Jews and to Greeks repentance toward God and faith toward our Lord Jesus.[^51] **22** Now, behold, I go bound by the Spirit to Jerusalem, not knowing what will happen to me there; **23** except that the Holy Spirit testifies in every city, saying that bonds and afflictions wait for me. **24** But these things don’t count; nor do I hold my life dear to myself, so that I may finish my race with joy, and the ministry which I received from the Lord Jesus, to fully testify to the Good News of the grace of God.
 
-**25** “Now, behold, I know that you all, among whom I went about preaching God’s Kingdom, will see my face no more. **26** Therefore I testify to you today that I am clean from the blood of all men, **27** for I didn’t shrink from declaring to you the whole counsel of God. **28** Take heed, therefore, to yourselves and to all the flock, in which the Holy Spirit has made you overseers, to shepherd the assembly of the Lord and[^51] God which he purchased with his own blood. **29** For I know that after my departure, vicious wolves will enter in among you, not sparing the flock. **30** Men will arise from among your own selves, speaking perverse things, to draw away the disciples after them. **31** Therefore watch, remembering that for a period of three years I didn’t cease to admonish everyone night and day with tears. **32** Now, brothers,[^52] I entrust you to God and to the word of his grace, which is able to build up and to give you the inheritance among all those who are sanctified. **33** I coveted no one’s silver, gold, or clothing. **34** You yourselves know that these hands served my necessities, and those who were with me. **35** In all things I gave you an example, that so laboring you ought to help the weak, and to remember the words of the Lord Jesus, that he himself said, ‘It is more blessed to give than to receive.’”
+**25** “Now, behold, I know that you all, among whom I went about preaching God’s Kingdom, will see my face no more. **26** Therefore I testify to you today that I am clean from the blood of all men, **27** for I didn’t shrink from declaring to you the whole counsel of God. **28** Take heed, therefore, to yourselves and to all the flock, in which the Holy Spirit has made you overseers, to shepherd the assembly of the Lord and[^52] God which he purchased with his own blood. **29** For I know that after my departure, vicious wolves will enter in among you, not sparing the flock. **30** Men will arise from among your own selves, speaking perverse things, to draw away the disciples after them. **31** Therefore watch, remembering that for a period of three years I didn’t cease to admonish everyone night and day with tears. **32** Now, brothers,[^53] I entrust you to God and to the word of his grace, which is able to build up and to give you the inheritance among all those who are sanctified. **33** I coveted no one’s silver, gold, or clothing. **34** You yourselves know that these hands served my necessities, and those who were with me. **35** In all things I gave you an example, that so laboring you ought to help the weak, and to remember the words of the Lord Jesus, that he himself said, ‘It is more blessed to give than to receive.’”
 
 **36** When he had spoken these things, he knelt down and prayed with them all. **37** They all wept freely, and fell on Paul’s neck and kissed him, **38** sorrowing most of all because of the word which he had spoken, that they should see his face no more. Then they accompanied him to the ship.
 
@@ -624,7 +624,7 @@ Paul said, “But I was born a Roman.”
 
 **22** So the commanding officer let the young man go, charging him, “Tell no one that you have revealed these things to me.”
 
-**23** He called to himself two of the centurions, and said, “Prepare two hundred soldiers to go as far as Caesarea, with seventy horsemen and two hundred men armed with spears, at the third hour of the night.”[^53] **24** He asked them to provide mounts, that they might set Paul on one, and bring him safely to Felix the governor. **25** He wrote a letter like this:
+**23** He called to himself two of the centurions, and said, “Prepare two hundred soldiers to go as far as Caesarea, with seventy horsemen and two hundred men armed with spears, at the third hour of the night.”[^54] **24** He asked them to provide mounts, that they might set Paul on one, and bring him safely to Felix the governor. **25** He wrote a letter like this:
 
 **26** “Claudius Lysias to the most excellent governor Felix: Greetings.
 
@@ -634,7 +634,7 @@ Paul said, “But I was born a Roman.”
 
 ## Chapter 24
 
-**1** After five days, the high priest, Ananias, came down with certain elders and an orator, one Tertullus. They informed the governor against Paul. **2** When he was called, Tertullus began to accuse him, saying, “Seeing that by you we enjoy much peace, and that prosperity is coming to this nation by your foresight, **3** we accept it in all ways and in all places, most excellent Felix, with all thankfulness. **4** But that I don’t delay you, I entreat you to bear with us and hear a few words. **5** For we have found this man to be a plague, an instigator of insurrections among all the Jews throughout the world, and a ringleader of the sect of the Nazarenes. **6** He even tried to profane the temple, and we arrested him.[^54] **7** [^55] **8** [^56]By examining him yourself you may ascertain all these things of which we accuse him.”
+**1** After five days, the high priest, Ananias, came down with certain elders and an orator, one Tertullus. They informed the governor against Paul. **2** When he was called, Tertullus began to accuse him, saying, “Seeing that by you we enjoy much peace, and that prosperity is coming to this nation by your foresight, **3** we accept it in all ways and in all places, most excellent Felix, with all thankfulness. **4** But that I don’t delay you, I entreat you to bear with us and hear a few words. **5** For we have found this man to be a plague, an instigator of insurrections among all the Jews throughout the world, and a ringleader of the sect of the Nazarenes. **6** He even tried to profane the temple, and we arrested him.[^55] **7** [^56] **8** [^57]By examining him yourself you may ascertain all these things of which we accuse him.”
 
 **9** The Jews also joined in the attack, affirming that these things were so.
 
@@ -700,11 +700,11 @@ Then Paul stretched out his hand, and made his defense. **2** “I think myself 
 
 **9** When much time had passed and the voyage was now dangerous because the Fast had now already gone by, Paul admonished them **10** and said to them, “Sirs, I perceive that the voyage will be with injury and much loss, not only of the cargo and the ship, but also of our lives.” **11** But the centurion gave more heed to the master and to the owner of the ship than to those things which were spoken by Paul. **12** Because the haven was not suitable to winter in, the majority advised going to sea from there, if by any means they could reach Phoenix and winter there, which is a port of Crete, looking southwest and northwest.
 
-**13** When the south wind blew softly, supposing that they had obtained their purpose, they weighed anchor and sailed along Crete, close to shore. **14** But before long, a stormy wind beat down from shore, which is called Euroclydon.[^57] **15** When the ship was caught and couldn’t face the wind, we gave way to it and were driven along. **16** Running under the lee of a small island called Clauda, we were able, with difficulty, to secure the boat. **17** After they had hoisted it up, they used cables to help reinforce the ship. Fearing that they would run aground on the Syrtis sand bars, they lowered the sea anchor, and so were driven along. **18** As we labored exceedingly with the storm, the next day they began to throw things overboard. **19** On the third day, they threw out the ship’s tackle with their own hands. **20** When neither sun nor stars shone on us for many days, and no small storm pressed on us, all hope that we would be saved was now taken away.
+**13** When the south wind blew softly, supposing that they had obtained their purpose, they weighed anchor and sailed along Crete, close to shore. **14** But before long, a stormy wind beat down from shore, which is called Euroclydon.[^58] **15** When the ship was caught and couldn’t face the wind, we gave way to it and were driven along. **16** Running under the lee of a small island called Clauda, we were able, with difficulty, to secure the boat. **17** After they had hoisted it up, they used cables to help reinforce the ship. Fearing that they would run aground on the Syrtis sand bars, they lowered the sea anchor, and so were driven along. **18** As we labored exceedingly with the storm, the next day they began to throw things overboard. **19** On the third day, they threw out the ship’s tackle with their own hands. **20** When neither sun nor stars shone on us for many days, and no small storm pressed on us, all hope that we would be saved was now taken away.
 
 **21** When they had been long without food, Paul stood up in the middle of them and said, “Sirs, you should have listened to me, and not have set sail from Crete and have gotten this injury and loss. **22** Now I exhort you to cheer up, for there will be no loss of life among you, but only of the ship. **23** For there stood by me this night an angel, belonging to the God whose I am and whom I serve, **24** saying, ‘Don’t be afraid, Paul. You must stand before Caesar. Behold, God has granted you all those who sail with you.’ **25** Therefore, sirs, cheer up! For I believe God, that it will be just as it has been spoken to me. **26** But we must run aground on a certain island.”
 
-**27** But when the fourteenth night had come, as we were driven back and forth in the Adriatic Sea, about midnight the sailors surmised that they were drawing near to some land. **28** They took soundings and found twenty fathoms.[^58] After a little while, they took soundings again, and found fifteen fathoms.[^59] **29** Fearing that we would run aground on rocky ground, they let go four anchors from the stern, and wished for daylight. **30** As the sailors were trying to flee out of the ship and had lowered the boat into the sea, pretending that they would lay out anchors from the bow, **31** Paul said to the centurion and to the soldiers, “Unless these stay in the ship, you can’t be saved.” **32** Then the soldiers cut away the ropes of the boat and let it fall off.
+**27** But when the fourteenth night had come, as we were driven back and forth in the Adriatic Sea, about midnight the sailors surmised that they were drawing near to some land. **28** They took soundings and found twenty fathoms.[^59] After a little while, they took soundings again, and found fifteen fathoms.[^60] **29** Fearing that we would run aground on rocky ground, they let go four anchors from the stern, and wished for daylight. **30** As the sailors were trying to flee out of the ship and had lowered the boat into the sea, pretending that they would lay out anchors from the bow, **31** Paul said to the centurion and to the soldiers, “Unless these stay in the ship, you can’t be saved.” **32** Then the soldiers cut away the ropes of the boat and let it fall off.
 
 **33** While the day was coming on, Paul begged them all to take some food, saying, “Today is the fourteenth day that you wait and continue fasting, having taken nothing. **34** Therefore I beg you to take some food, for this is for your safety; for not a hair will perish from any of your heads.” **35** When he had said this and had taken bread, he gave thanks to God in the presence of all; then he broke it and began to eat. **36** Then they all cheered up, and they also took food. **37** In all, we were two hundred seventy-six souls on the ship. **38** When they had eaten enough, they lightened the ship, throwing out the wheat into the sea. **39** When it was day, they didn’t recognize the land, but they noticed a certain bay with a beach, and they decided to try to drive the ship onto it. **40** Casting off the anchors, they left them in the sea, at the same time untying the rudder ropes. Hoisting up the foresail to the wind, they made for the beach. **41** But coming to a place where two seas met, they ran the vessel aground. The bow struck and remained immovable, but the stern began to break up by the violence of the waves.
 
@@ -712,11 +712,11 @@ Then Paul stretched out his hand, and made his defense. **2** “I think myself 
 
 ## Chapter 28
 
-**1** When we had escaped, then they[^60] learned that the island was called Malta. **2** The natives showed us uncommon kindness; for they kindled a fire and received us all, because of the present rain and because of the cold. **3** But when Paul had gathered a bundle of sticks and laid them on the fire, a viper came out because of the heat and fastened on his hand. **4** When the natives saw the creature hanging from his hand, they said to one another, “No doubt this man is a murderer, whom, though he has escaped from the sea, yet Justice has not allowed to live.” **5** However he shook off the creature into the fire, and wasn’t harmed. **6** But they expected that he would have swollen or fallen down dead suddenly, but when they watched for a long time and saw nothing bad happen to him, they changed their minds and said that he was a god.
+**1** When we had escaped, then they[^61] learned that the island was called Malta. **2** The natives showed us uncommon kindness; for they kindled a fire and received us all, because of the present rain and because of the cold. **3** But when Paul had gathered a bundle of sticks and laid them on the fire, a viper came out because of the heat and fastened on his hand. **4** When the natives saw the creature hanging from his hand, they said to one another, “No doubt this man is a murderer, whom, though he has escaped from the sea, yet Justice has not allowed to live.” **5** However he shook off the creature into the fire, and wasn’t harmed. **6** But they expected that he would have swollen or fallen down dead suddenly, but when they watched for a long time and saw nothing bad happen to him, they changed their minds and said that he was a god.
 
 **7** Now in the neighborhood of that place were lands belonging to the chief man of the island, named Publius, who received us and courteously entertained us for three days. **8** The father of Publius lay sick of fever and dysentery. Paul entered in to him, prayed, and laying his hands on him, healed him. **9** Then when this was done, the rest also who had diseases in the island came and were cured. **10** They also honored us with many honors; and when we sailed, they put on board the things that we needed.
 
-**11** After three months, we set sail in a ship of Alexandria which had wintered in the island, whose figurehead was “The Twin Brothers.” **12** Touching at Syracuse, we stayed there three days. **13** From there we circled around and arrived at Rhegium. After one day, a south wind sprang up, and on the second day we came to Puteoli, **14** where we found brothers,[^61] and were entreated to stay with them for seven days. So we came to Rome. **15** From there the brothers, when they heard of us, came to meet us as far as The Market of Appius and The Three Taverns. When Paul saw them, he thanked God and took courage. **16** When we entered into Rome, the centurion delivered the prisoners to the captain of the guard, but Paul was allowed to stay by himself with the soldier who guarded him.
+**11** After three months, we set sail in a ship of Alexandria which had wintered in the island, whose figurehead was “The Twin Brothers.” **12** Touching at Syracuse, we stayed there three days. **13** From there we circled around and arrived at Rhegium. After one day, a south wind sprang up, and on the second day we came to Puteoli, **14** where we found brothers,[^62] and were entreated to stay with them for seven days. So we came to Rome. **15** From there the brothers, when they heard of us, came to meet us as far as The Market of Appius and The Three Taverns. When Paul saw them, he thanked God and took courage. **16** When we entered into Rome, the centurion delivered the prisoners to the captain of the guard, but Paul was allowed to stay by himself with the soldier who guarded him.
 
 **17** After three days Paul called together those who were the leaders of the Jews. When they had come together, he said to them, “I, brothers, though I had done nothing against the people or the customs of our fathers, still was delivered prisoner from Jerusalem into the hands of the Romans, **18** who, when they had examined me, desired to set me free, because there was no cause of death in me. **19** But when the Jews spoke against it, I was constrained to appeal to Caesar, not that I had anything about which to accuse my nation. **20** For this cause therefore I asked to see you and to speak with you. For because of the hope of Israel I am bound with this chain.”
 
@@ -740,7 +740,7 @@ Then Paul stretched out his hand, and made his defense. **2** “I think myself 
 
 **28** “Be it known therefore to you that the salvation of God is sent to the nations, and they will listen.”
 
-**29** When he had said these words, the Jews departed, having a great dispute among themselves.[^62]
+**29** When he had said these words, the Jews departed, having a great dispute among themselves.[^63]
 
 **30** Paul stayed two whole years in his own rented house and received all who were coming to him, **31** preaching God’s Kingdom and teaching the things concerning the Lord Jesus Christ with all boldness, without hindrance.
 
@@ -760,51 +760,52 @@ Then Paul stretched out his hand, and made his defense. **2** “I think myself 
 [^12]: 7:23 The word for “brothers” here and where the context allows may be also correctly translated “brothers and sisters” or “siblings.”
 [^13]: 7:37 TR adds “You shall listen to him.”
 [^14]: 7:42 This idiom could also be translated “host of heaven”, or “angelic beings”, or “heavenly bodies.”
-[^15]: 8:37 TR adds Philip said, “If you believe with all your heart, you may.” He answered, “I believe that Jesus Christ is the Son of God.”
-[^16]: 9:5 TR adds “It’s hard for you to kick against the cattle prods.”
-[^17]: 9:6 TR omits “But”
-[^18]: 9:11 or, Judas
-[^19]: 9:28 TR and NU add “and going out”
-[^20]: 9:29 TR and NU omit “Jesus” and reverse the order of verses 28 & 29.
-[^21]: 9:29 The Hellenists were Hebrews who used Greek language and culture.
-[^22]: 9:30 The word for “brothers” here and where the context allows may also be correctly translated “brothers and sisters” or “siblings.”
-[^23]: 9:36 “Dorcas” is Greek for “Gazelle.”
-[^24]: 9:38 Reading from NU, TR; MT omits “two men”
-[^25]: 10:3 3:00 p.m.
-[^26]: 10:6 TR adds “This one will tell you what it is necessary for you to do.”
-[^27]: 10:19 Reading from TR and NU. MT omits “three”
-[^28]: 10:30 3:00 p.m.
-[^29]: 10:39 TR omits “also”
-[^30]: 11:1 The word for “brothers” here and where context allows may also be correctly translated “brothers and sisters” or “siblings.”
-[^31]: 11:20 A Hellenist is someone who keeps Greek customs and culture.
-[^32]: 12:25 TR reads “from” instead of “to”
-[^33]: 13:17 TR, NU add “Israel”
-[^34]: 13:23 TR, NU read “a Savior, Jesus” instead of “salvation”
-[^35]: 13:24 TR, NU read “to all the people of Israel” instead of “to Israel”
-[^36]: 13:38 The word for “brothers” here and where the context allows may also be correctly translated “brothers and sisters” or “siblings.”
-[^37]: 14:2 or, disobedient
-[^38]: 14:17 TR reads “us” instead of “you”
-[^39]: 15:1 The word for “brothers” here and where the context allows may also be correctly translated “brothers and sisters” or “siblings.”
-[^40]: 15:11 TR adds “Christ”
-[^41]: 15:22 The word for “brothers” here and where the context allows may also be correctly translated “brothers and sisters” or “siblings.”
-[^42]: 15:34 Some manuscripts add: But it seemed good to Silas to stay there.
-[^43]: 17:5 TR reads “And the Jews who were unpersuaded, becoming envious and taking along” instead of “But the unpersuaded Jews took along”
-[^44]: 17:6 The word for “brothers” here and where the context allows may be also correctly translated “brothers and sisters” or “siblings.”
-[^45]: 17:18 TR omits “also”
-[^46]: 18:18 The word for “brothers” here and where the context allows may also be correctly translated “brothers and sisters” or “siblings.”
-[^47]: 19:4 NU omits Christ.
-[^48]: 19:19 The 50,000 pieces of silver here probably referred to 50,000 drachmas. If so, the value of the burned books was equivalent to about 160 man-years of wages for agricultural laborers
-[^49]: 20:8 TR reads “they” instead of “we”
-[^50]: 20:21 TR adds “Christ”
-[^51]: 20:28 TR, NU omit “the Lord and”
-[^52]: 20:32 The word for “brothers” here and where the context allows may also be correctly translated “brothers and sisters” or “siblings.”
-[^53]: 23:23 about 9:00 p.m.
-[^54]: 24:6 TR adds “We wanted to judge him according to our law,”
-[^55]: 24:7 TR adds “but the commanding officer, Lysias, came by and with great violence took him out of our hands,”
-[^56]: 24:8 TR adds “commanding his accusers to come to you.”
-[^57]: 27:14 Or, “a northeaster”.
-[^58]: 27:28 20 fathoms = 120 feet = 36.6 meters
-[^59]: 27:28 15 fathoms = 90 feet = 27.4 meters
-[^60]: 28:1 NU reads “we”
-[^61]: 28:14 The word for “brothers” here and where context allows may also be correctly translated “brothers and sisters” or “siblings.”
-[^62]: 28:29 NU omits verse 29.
+[^15]: 7:43 Some English editions print “Remphan” here; both spellings transliterate the same Greek name of the star-god. The Hebrew name behind it is Kiyyun, “Chiun” in some English Bibles.
+[^16]: 8:37 TR adds Philip said, “If you believe with all your heart, you may.” He answered, “I believe that Jesus Christ is the Son of God.”
+[^17]: 9:5 TR adds “It’s hard for you to kick against the cattle prods.”
+[^18]: 9:6 TR omits “But”
+[^19]: 9:11 or, Judas
+[^20]: 9:28 TR and NU add “and going out”
+[^21]: 9:29 TR and NU omit “Jesus” and reverse the order of verses 28 & 29.
+[^22]: 9:29 The Hellenists were Hebrews who used Greek language and culture.
+[^23]: 9:30 The word for “brothers” here and where the context allows may also be correctly translated “brothers and sisters” or “siblings.”
+[^24]: 9:36 “Dorcas” is Greek for “Gazelle.”
+[^25]: 9:38 Reading from NU, TR; MT omits “two men”
+[^26]: 10:3 3:00 p.m.
+[^27]: 10:6 TR adds “This one will tell you what it is necessary for you to do.”
+[^28]: 10:19 Reading from TR and NU. MT omits “three”
+[^29]: 10:30 3:00 p.m.
+[^30]: 10:39 TR omits “also”
+[^31]: 11:1 The word for “brothers” here and where context allows may also be correctly translated “brothers and sisters” or “siblings.”
+[^32]: 11:20 A Hellenist is someone who keeps Greek customs and culture.
+[^33]: 12:25 TR reads “from” instead of “to”
+[^34]: 13:17 TR, NU add “Israel”
+[^35]: 13:23 TR, NU read “a Savior, Jesus” instead of “salvation”
+[^36]: 13:24 TR, NU read “to all the people of Israel” instead of “to Israel”
+[^37]: 13:38 The word for “brothers” here and where the context allows may also be correctly translated “brothers and sisters” or “siblings.”
+[^38]: 14:2 or, disobedient
+[^39]: 14:17 TR reads “us” instead of “you”
+[^40]: 15:1 The word for “brothers” here and where the context allows may also be correctly translated “brothers and sisters” or “siblings.”
+[^41]: 15:11 TR adds “Christ”
+[^42]: 15:22 The word for “brothers” here and where the context allows may also be correctly translated “brothers and sisters” or “siblings.”
+[^43]: 15:34 Some manuscripts add: But it seemed good to Silas to stay there.
+[^44]: 17:5 TR reads “And the Jews who were unpersuaded, becoming envious and taking along” instead of “But the unpersuaded Jews took along”
+[^45]: 17:6 The word for “brothers” here and where the context allows may be also correctly translated “brothers and sisters” or “siblings.”
+[^46]: 17:18 TR omits “also”
+[^47]: 18:18 The word for “brothers” here and where the context allows may also be correctly translated “brothers and sisters” or “siblings.”
+[^48]: 19:4 NU omits Christ.
+[^49]: 19:19 The 50,000 pieces of silver here probably referred to 50,000 drachmas. If so, the value of the burned books was equivalent to about 160 man-years of wages for agricultural laborers
+[^50]: 20:8 TR reads “they” instead of “we”
+[^51]: 20:21 TR adds “Christ”
+[^52]: 20:28 TR, NU omit “the Lord and”
+[^53]: 20:32 The word for “brothers” here and where the context allows may also be correctly translated “brothers and sisters” or “siblings.”
+[^54]: 23:23 about 9:00 p.m.
+[^55]: 24:6 TR adds “We wanted to judge him according to our law,”
+[^56]: 24:7 TR adds “but the commanding officer, Lysias, came by and with great violence took him out of our hands,”
+[^57]: 24:8 TR adds “commanding his accusers to come to you.”
+[^58]: 27:14 Or, “a northeaster”.
+[^59]: 27:28 20 fathoms = 120 feet = 36.6 meters
+[^60]: 27:28 15 fathoms = 90 feet = 27.4 meters
+[^61]: 28:1 NU reads “we”
+[^62]: 28:14 The word for “brothers” here and where context allows may also be correctly translated “brothers and sisters” or “siblings.”
+[^63]: 28:29 NU omits verse 29.

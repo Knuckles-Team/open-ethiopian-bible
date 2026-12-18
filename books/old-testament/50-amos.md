@@ -7,7 +7,7 @@ ethiopian_canon: "included"
 text_source: "based on the World English Bible (public domain), via the swvincent/BibleInJson dataset (Unlicense)"
 license: "Public domain"
 chapters: 9
-words: 4008
+words: 4040
 ---
 
 # The Book of Amos
@@ -66,7 +66,7 @@ words: 4008
 
 **21** I hate, I despise your feasts, and I can’t stand your solemn assemblies. **22** Yes, though you offer me your burnt offerings and meal offerings, I will not accept them; neither will I regard the peace offerings of your fat animals. **23** Take away from me the noise of your songs! I will not listen to the music of your harps. **24** But let justice roll on like rivers, and righteousness like a mighty stream.
 
-**25** “Did you bring to me sacrifices and offerings in the wilderness forty years, house of Israel? **26** You also carried the tent of your king and the shrine of your images, the star of your god, which you made for yourselves. **27** Therefore I will cause you to go into captivity beyond Damascus,” says Yahweh, whose name is the God of Armies.
+**25** “Did you bring to me sacrifices and offerings in the wilderness forty years, house of Israel? **26** You also carried the tent of your king and the shrine of your images, the star of your god,[^1] which you made for yourselves. **27** Therefore I will cause you to go into captivity beyond Damascus,” says Yahweh, whose name is the God of Armies.
 
 ## Chapter 6
 
@@ -109,3 +109,5 @@ words: 4008
 **9** “For behold, I will command, and I will sift the house of Israel among all the nations as grain is sifted in a sieve, yet not the least kernel will fall on the earth. **10** All the sinners of my people will die by the sword, who say, ‘Evil won’t overtake nor meet us.’ **11** In that day I will raise up the tent of David who is fallen and close up its breaches, and I will raise up its ruins, and I will build it as in the days of old, **12** that they may possess the remnant of Edom and all the nations who are called by my name,” says Yahweh who does this.
 
 **13** “Behold, the days come,” says Yahweh, “that the plowman shall overtake the reaper, and the one treading grapes him who sows seed; and sweet wine will drip from the mountains, and flow from the hills. **14** I will bring my people Israel back from captivity, and they will rebuild the ruined cities, and inhabit them; and they will plant vineyards, and drink wine from them. They shall also make gardens, and eat their fruit. **15** I will plant them on their land, and they will no more be plucked up out of their land which I have given them,” says Yahweh your God.
+
+[^1]: 5:26 “The star of your god”: Stephen quotes this verse in Acts 7:43, naming the star-god “Rephan” (some English editions “Remphan”); the Hebrew name is Kiyyun, “Chiun” in some English Bibles.
