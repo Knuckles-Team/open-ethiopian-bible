@@ -155,10 +155,14 @@ def body_to_html(body, book_id_, skip_first_h1=False):
     inline references. Everything else is escaped.
     """
     esc = html_mod.escape(body, quote=False)
+    # Sources author indentation entities for quoted poetry; pass a small
+    # whitelist through, everything else stays escaped.
+    esc = esc.replace("&amp;emsp;", "&emsp;").replace("&amp;nbsp;", "&nbsp;")
     lines = esc.split("\n")
     out = []
     used_ids = set()
     para = []
+    quote = []
     footnote = None  # (num, [lines]) while collecting a footnote definition
 
     def flush_para():
@@ -168,6 +172,12 @@ def body_to_html(body, book_id_, skip_first_h1=False):
             if text:
                 out.append(f"<p>{_inline(text, book_id_)}</p>")
             para = []
+
+    def flush_quote():
+        nonlocal quote
+        if quote:
+            out.append("<blockquote>" + "<br>".join(_inline(l, book_id_) for l in quote) + "</blockquote>")
+            quote = []
 
     def flush_footnote():
         nonlocal footnote
@@ -189,10 +199,12 @@ def body_to_html(body, book_id_, skip_first_h1=False):
             continue
         if stripped == "":
             flush_para()
+            flush_quote()
             continue
         m = re.match(r"^(#{1,3})\s+(.*)$", stripped)
         if m:
             flush_para()
+            flush_quote()
             level = len(m.group(1))
             text = m.group(2)
             if level == 1 and not first_h1_done:
@@ -204,15 +216,24 @@ def body_to_html(body, book_id_, skip_first_h1=False):
             continue
         if stripped == "---":
             flush_para()
+            flush_quote()
             out.append("<hr />")
+            continue
+        m = re.match(r"^&gt;\s?(.*)$", stripped)
+        if m:
+            flush_para()
+            quote.append(m.group(1))
             continue
         m = re.match(r"^\[(\d+)\]\s*(.*)$", stripped)
         if m:
             flush_para()
+            flush_quote()
             footnote = (m.group(1), [m.group(2)] if m.group(2) else [])
             continue
+        flush_quote()
         para.append(stripped)
     flush_footnote()
+    flush_quote()
     flush_para()
     return "\n".join(out)
 

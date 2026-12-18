@@ -164,6 +164,9 @@ def inline_book(text, ctx):
     footnotes in this book, and a list that collects verse ids seen.
     """
     s = html.escape(text, quote=False)
+    # Sources author indentation entities for quoted poetry; pass a small
+    # whitelist through, everything else stays escaped.
+    s = s.replace("&amp;emsp;", "&emsp;").replace("&amp;nbsp;", "&nbsp;")
 
     def verse(m):
         n = m.group(1)
@@ -198,6 +201,7 @@ def plain(text):
     t = re.sub(r"\*\*\d+\*\*", " ", text)
     t = FN_REF_CARET.sub("", t)
     t = re.sub(r"[*_#]", "", t)
+    t = t.replace("&emsp;", " ").replace("&nbsp;", " ")
     return re.sub(r"\s+", " ", t).strip()
 
 
@@ -352,7 +356,13 @@ def build_book(path, meta, body, short, slug):
 
         # paragraph
         raw_lines = block
-        text = " ".join(l.strip() for l in raw_lines)
+        quoted = all(re.match(r"^\s*>", l) for l in raw_lines)
+        if quoted:
+            qlines = [re.sub(r"^\s*>\s?", "", l).rstrip() for l in raw_lines]
+            qlines = [l for l in qlines if l.strip()]
+            text = " ".join(qlines)
+        else:
+            text = " ".join(l.strip() for l in raw_lines)
         if prev_was_heading and text.isupper() is False and re.fullmatch(r"[^a-z]+", text) \
                 and len(text) > 8:
             out.append(f'<p class="rubric">{inline_book(text, ctx)}</p>')
@@ -362,7 +372,11 @@ def build_book(path, meta, body, short, slug):
         para_no += 1
         pid = f"p{para_no}"
         poetry = len(raw_lines) > 1 and all(re.match(r"^\s{3,}\S", l) for l in raw_lines)
-        if poetry:
+        if quoted:
+            # A quoted passage (scripture within scripture): keep its lines.
+            inner = "<br>".join(inline_book(l, ctx) for l in qlines)
+            out.append(f'<blockquote id="{pid}">{inner}</blockquote>')
+        elif poetry:
             inner = "<br>".join(inline_book(l.strip(), ctx) for l in raw_lines)
             out.append(f'<p class="poetry" id="{pid}">{inner}</p>')
         else:

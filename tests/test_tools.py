@@ -81,6 +81,19 @@ class TestHtml(unittest.TestCase):
         self.assertIn("<strong>2</strong>", out)
         self.assertIn("<p>", out)
 
+    def test_quoted_poetry(self):
+        body = ("**42** Before.\n\n"
+                "> 'Did you offer to me slain animals  \n"
+                "> &emsp;forty years in the wilderness?  \n"
+                "> **43** You took up the tabernacle of Moloch.  \n\n"
+                "**44** After.\n")
+        out = render.body_to_html(body, "bk-1")
+        self.assertIn("<blockquote>", out)
+        self.assertIn("<br>", out)
+        self.assertNotIn("&gt;", out)
+        self.assertNotIn("&amp;emsp;", out)
+        self.assertIn("&emsp;", out)
+
     def test_footnote_refs_and_defs(self):
         body = ("The grace be multiplied [260].\n"
                 "\n"

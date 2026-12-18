@@ -307,6 +307,7 @@ details[open] > summary::before { transform: rotate(45deg); }
 .text h3 .st-t { font-style: italic; }
 .text .rubric { color: var(--red-2); font-variant: small-caps; font-size: .92em; text-align: center; letter-spacing: .02em; margin: -.4em auto 1.4em; max-width: 30em; }
 .text .poetry { padding-left: 1.5em; text-indent: -1.5em; }
+.text blockquote { margin: 1.3em 1.2em 1.3em 1.4em; padding-left: .9em; border-left: 2px solid var(--line-2); }
 .text section > p:first-of-type:not(.rubric)::first-letter,
 .text section > .rubric + p::first-letter {
   float: left; font-size: 3.1em; line-height: .9; padding: .06em .1em 0 0; color: var(--red); font-weight: 600;

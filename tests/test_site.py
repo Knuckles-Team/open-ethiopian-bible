@@ -55,6 +55,24 @@ class TestBookParsing(unittest.TestCase):
         _, nav, _, _ = self.build("Chapter IV.--A title here.\n\nText.\n")
         self.assertEqual(nav[0]["id"], "c4")
 
+    def test_quoted_poetry_blocks(self):
+        html, _, entries, _ = self.build(
+            "## Chapter 7\n\n**42** Text before.\n\n"
+            "> 'Did you offer to me slain animals and sacrifices  \n"
+            "> &emsp;forty years in the wilderness, O house of Israel?  \n"
+            "> **43** You took up the tabernacle of Moloch,  \n"
+            "> &emsp;the star of your god Rephan.  \n\n"
+            "**44** After.\n")
+        self.assertIn("<blockquote", html)
+        self.assertIn("<br>", html)
+        self.assertNotIn("&gt;", html)
+        self.assertNotIn("&amp;emsp;", html)
+        self.assertIn("&emsp;", html)  # indentation entity passes through
+        self.assertIn('id="c7v43"', html)  # verse anchors inside the quote
+        for e in entries:
+            self.assertNotIn("&emsp;", e[2])
+            self.assertFalse(e[2].startswith(">"))
+
 
 class TestMarkdown(unittest.TestCase):
     def test_blocks(self):
@@ -115,6 +133,22 @@ class TestFullBuild(unittest.TestCase):
     def test_sitemap(self):
         with open(os.path.join(self.out, "sitemap.xml"), encoding="utf-8") as f:
             self.assertIn("https://example.org/oeb/read/genesis.html", f.read())
+
+    def test_no_escaped_quote_entities_in_reader_pages(self):
+        for rel in self.site.pages:
+            if not rel.startswith("read/"):
+                continue
+            with open(os.path.join(self.out, rel), encoding="utf-8") as f:
+                page = f.read()
+            self.assertNotIn("&amp;emsp;", page, rel)
+            # a leaked blockquote marker would show up as a flattened
+            # paragraph beginning with an escaped ">"; editorial angle
+            # brackets inside text are legitimate and stay escaped
+            self.assertNotRegex(page, r'<p id="p\d+">&gt;', rel)
+        with open(os.path.join(self.out, "read", "acts.html"), encoding="utf-8") as f:
+            page = f.read()
+        self.assertIn("<blockquote", page)
+        self.assertIn("Moloch", page)
 
     def test_book_switcher_on_every_reader_page(self):
         for b in self.books:
