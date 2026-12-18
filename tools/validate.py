@@ -27,6 +27,7 @@ Checks, per book file under books/:
      are additionally policed in this project's own translations (license
      CC0-1.0); printed "..." in public-domain sources is allowed.
  10. No Ge'ez script in the body, except inside [uncertain: ...] markers.
+ 11. notes/*.md context notes name books, chapters and verses that exist.
 
 Exit code 0 if the corpus is clean, 1 otherwise.
 """
@@ -226,6 +227,39 @@ def check_docs(rep):
             rep.err(p, "'88 books' claim in public doc")
 
 
+def check_notes(rep):
+    """Context notes: known book slugs, and anchors that exist in the book."""
+    import build_site
+    folder = os.path.join(ROOT, "notes")
+    if not os.path.isdir(folder):
+        return
+    slugs = {}
+    for p in books():
+        slugs[re.sub(r"^\d+-", "", os.path.splitext(os.path.basename(p))[0])] = p
+    for slug, notes_list in sorted(build_site.load_notes().items()):
+        if slug not in slugs:
+            rep.err(os.path.join(folder, slug + ".md"),
+                    f"note file for unknown book '{slug}'")
+            continue
+        with open(slugs[slug], encoding="utf-8") as f:
+            body = f.read()
+        chapters = {}
+        parts = re.split(r"^## Chapter (\d+)[^\n]*$", body, flags=re.M)
+        for i in range(1, len(parts), 2):
+            vs = [int(x) for x in re.findall(r"\*\*(\d+)\*\*", parts[i + 1])]
+            chapters[int(parts[i])] = max(vs) if vs else 0
+        for n in notes_list:
+            where = f"notes/{slug}.md anchor {n['ch']}" + (f":{n['v1']}" if n["v1"] else "")
+            if n["ch"] not in chapters:
+                rep.err(os.path.join(folder, slug + ".md"),
+                       f"{where}: no such chapter")
+                continue
+            for v in (n["v1"], n["v2"]):
+                if v and v > chapters[n["ch"]]:
+                    rep.err(os.path.join(folder, slug + ".md"),
+                           f"{where}: verse {v} outside chapter {n['ch']}")
+
+
 def main():
     rep = Report()
     paths = books()
@@ -235,6 +269,7 @@ def main():
     for p in paths:
         check_file(p, rep)
     check_docs(rep)
+    check_notes(rep)
     if rep.errors:
         for e in rep.errors:
             print("ERROR:", e)

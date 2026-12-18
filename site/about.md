@@ -74,6 +74,9 @@ the new translations. See
   of ten colours for the verse you are on. Bookmarked verses carry a coloured dot in the text, and
   **Your bookmarks** lists everything with a snippet — recolour or remove any of them. Bookmarks are
   kept on your own device only, in your browser.
+- Watch for context boxes beside the text (inline on small screens): notes
+  written for the passage you are reading, and small markers on verses the
+  study graph quotes — they open the evidence pages that cite them.
 - Press the **←** and **→** keys to move between chapters, **c** to open the contents, **b** to
   bookmark, and **/** to search.
 - The site remembers where you stopped reading, on your own device only.

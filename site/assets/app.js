@@ -232,12 +232,35 @@
     if (hl && location.hash) {
       var target = document.getElementById(location.hash.slice(1));
       if (target) {
-        var det = target.closest("details");
+        var det = target.closest("details") ||
+          (target.matches("aside") ? target.querySelector("details") : null);
         if (det && !det.open) { det.open = true; target.scrollIntoView({ block: "center" }); }
-        var para = target.tagName === "P" ? target : target.closest("p, li, blockquote");
+        var para = target.tagName === "P" ? target :
+          target.closest("p, li, blockquote") || (target.matches("aside") ? target : null);
         if (para) markIn(para, hl);
       }
     }
+
+    // Context side notes: open them in the margin on wide screens
+    var mqWide = window.matchMedia("(min-width: 1100px)");
+    function syncSidenotes() {
+      if (!reader) return;
+      if (mqWide.matches) {
+        reader.classList.add("sn-wide");
+        reader.querySelectorAll(".sidenote details").forEach(function (d) {
+          if (!d.open) { d.open = true; d.dataset.autopen = "1"; }
+        });
+      } else {
+        reader.classList.remove("sn-wide");
+        reader.querySelectorAll(".sidenote details[data-autopen]").forEach(function (d) {
+          d.open = false;
+          delete d.dataset.autopen;
+        });
+      }
+    }
+    if (mqWide.addEventListener) mqWide.addEventListener("change", syncSidenotes);
+    else if (mqWide.addListener) mqWide.addListener(syncSidenotes);
+    syncSidenotes();
   }
   function markIn(el, term) {
     var words = term.toLowerCase().split(/\s+/).filter(function (w) { return w.length > 2; });

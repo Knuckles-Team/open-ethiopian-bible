@@ -39,6 +39,19 @@ GRAPH_GROUPS = [
     ("witnesses", "Ancient witnesses",
      "What writers outside the New Testament said about Jesus and the first "
      "Christians, in public-domain translations."),
+    ("fathers", "The Fathers",
+     "How the early church's own writers — Clement, Ignatius, Irenaeus, "
+     "Origen, Eusebius and others — quote and comment on the text."),
+    ("gospels", "Gospels beyond the four",
+     "Apocryphal, gnostic and infancy gospels: what each preserves, and how "
+     "it relates to the four the church reads."),
+    ("canon", "Canon registers",
+     "Registers of the Ethiopian canon, and of the books weighed and set aside."),
+    ("legal", "Roman records",
+     "Letters and rescripts from Roman governors and emperors that touch the "
+     "earliest Christians."),
+    ("modern", "Modern claims",
+     "Later claims examined against the evidence: what each can and cannot bear."),
     ("archaeology", "Archaeology",
      "Inscriptions, buildings and objects from the world of the New Testament, "
      "with what each can and cannot show."),
@@ -1180,6 +1193,151 @@ def build_essays(site, essays, linker_factory):
                description="The history of the Ethiopian Bible: Aksum, Ge'ez, the canon, Enoch and Jubilees, and the Tewahedo church.")
 
 
+# ---------------------------------------------------------------- context notes
+
+NOTE_HEAD = re.compile(r"^##\s+(\d+(?::(\d+)(?:-(\d+))?)?)(?:\s+[—–]\s*(.+?))?\s*$", re.M)
+PARA_LINE = re.compile(r'<(p|blockquote)(?: class="[^"]*")? id="(p\d+)"')
+VERSE_IN_LINE = re.compile(r'<sup class="v" id="([a-z0-9]+?)v(\d+)">')
+
+
+def load_notes():
+    """Curated context notes: notes/<slug>.md with one '## <ref> — title' per note.
+
+    Returns {slug: [{"ch", "v1", "v2", "title", "body", "id"}]}.
+    """
+    folder = os.path.join(ROOT, "notes")
+    out = {}
+    if not os.path.isdir(folder):
+        return out
+    for path in sorted(glob.glob(os.path.join(folder, "*.md"))):
+        base = os.path.splitext(os.path.basename(path))[0]
+        if base.lower() == "readme":
+            continue
+        meta, body = read_md_with_meta(path)
+        slug = meta.get("book") or base
+        heads = list(NOTE_HEAD.finditer(body))
+        for i, m in enumerate(heads):
+            end = heads[i + 1].start() if i + 1 < len(heads) else len(body)
+            out.setdefault(slug, []).append({
+                "ch": int(m.group(1).split(":")[0]),
+                "v1": int(m.group(2)) if m.group(2) else None,
+                "v2": int(m.group(3)) if m.group(3) else None,
+                "title": (m.group(4) or "").strip(),
+                "body": body[m.end():end].strip("\n"),
+            })
+    return out
+
+
+def _note_plain(md):
+    """Search-index text for a note: links unwrapped, markdown marks removed."""
+    t = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", md)
+    t = re.sub(r"[*_`#>|]", "", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def inject_sidenotes(html, notes, slug, chapter_ids, linker):
+    """Place curated notes after the passage they anchor to.
+
+    Returns (html, search_entries). Notes keep working without JS: each is a
+    collapsed <details>; the reader JS opens them in the margin on wide screens.
+    """
+    if not notes:
+        return html, []
+    vpid, cfirst = {}, {}
+    for line in html.split("\n"):
+        m = PARA_LINE.match(line)
+        if not m:
+            continue
+        for cid, v in VERSE_IN_LINE.findall(line):
+            vpid.setdefault((cid, int(v)), m.group(2))
+            cfirst.setdefault(cid, m.group(2))
+    used, by_pid = set(), {}
+    for note in notes:
+        cid = chapter_ids.get(str(note["ch"]))
+        pid = None
+        if note["v1"]:
+            for v in range(note["v1"], (note["v2"] or note["v1"]) + 1):
+                pid = vpid.get((cid, v))
+                if pid:
+                    break
+        if pid is None:
+            pid = cfirst.get(cid)
+        if pid is None:
+            continue  # anchor outside this book; validate.py and tests watch this
+        nid = f"sn-{slug}-{note['ch']}" + (f"-{note['v1']}" if note["v1"] else "")
+        while nid in used:
+            nid += "x"
+        used.add(nid)
+        note["id"] = nid
+        title = note["title"] or f"Chapter {note['ch']}"
+        inner = md_to_html(note["body"], linker)
+        by_pid.setdefault(pid, []).append(
+            f'<aside class="sidenote" id="{nid}"><details><summary>'
+            f'<span class="sn-tag">Context</span>{esc(title)}</summary>'
+            f'<div class="sn-body">{inner}</div></details></aside>')
+    lines = html.split("\n")
+    for i, line in enumerate(lines):
+        m = PARA_LINE.match(line)
+        if m and m.group(2) in by_pid:
+            lines[i] = line + "".join(by_pid.pop(m.group(2)))
+    entries = [[n["id"], "Context note", _note_plain(n["body"])]
+               for n in notes if n.get("id")]
+    return "\n".join(lines), entries
+
+
+def invert_graph_refs(cards, by_slug):
+    """Map scripture references cited in graph cards onto reader verse anchors.
+
+    The knowledge-graph cards quote verses ("Matthew 8:20, Matthew 9:6, …");
+    inverting that index lets the reader mark the verses with a link to the
+    card, so the notes keep themselves updated when the graph grows.
+    """
+    if not cards:
+        return {}
+    names = {}
+    for slug, b in by_slug.items():
+        names[b["short"]] = slug
+        if b["meta"].get("canon_book"):
+            names.setdefault(b["meta"]["canon_book"], slug)
+    names.setdefault("Psalms", "psalms")
+    names.setdefault("Song of Songs", "song-of-songs")
+    for k, v in REF_ALIASES.items():
+        if v in by_slug:
+            names.setdefault(k, v)
+    names = {k: v for k, v in names.items() if v in by_slug and len(k) >= 2}
+    alts = sorted(names, key=len, reverse=True)
+    rx = re.compile(
+        r"(?<![\w>])(" + "|".join(re.escape(a) for a in alts) + r")\.?\s+(\d{1,3}):(\d{1,3})")
+    refs = {}
+    for c in cards:
+        body = re.sub(r"^#\s+.*\n", "", c["body"].lstrip(), count=1)
+        seen = set()
+        for m in rx.finditer(body):
+            slug = names[m.group(1)]
+            b = by_slug[slug]
+            cid = b["chapter_ids"].get(str(int(m.group(2))))
+            vid = f"{cid}v{int(m.group(3))}" if cid else None
+            if not vid or vid not in b["anchor_ids"]:
+                continue
+            if (slug, vid) in seen:
+                continue
+            seen.add((slug, vid))
+            refs.setdefault(slug, {}).setdefault(vid, []).append((c["slug"], c["title"]))
+    return refs
+
+
+def inject_graph_markers(html, refs):
+    """Add a small study-graph marker after each referenced verse number."""
+    for vid, cards_ in refs.items():
+        titles = "; ".join(t.replace("Knowledge graph: ", "") for _, t in cards_)
+        marker = (f'<sup class="gk"><a href="../study/{cards_[0][0]}.html" '
+                  f'title="Study graph: {esc(titles)}" '
+                  f'aria-label="Study graph: {esc(titles)}">◈</a></sup>')
+        html = re.sub(re.escape(f'<sup class="v" id="{vid}"><a href="#{vid}">') + r"(\d+)</a></sup>",
+                      lambda m: m.group(0) + marker, html, count=1)
+    return html
+
+
 # ---------------------------------------------------------------- study graph
 
 def load_graph(graph_dir):
@@ -1189,6 +1347,8 @@ def load_graph(graph_dir):
     cards = []
     for prefix, gtitle, _blurb in GRAPH_GROUPS:
         for path in sorted(glob.glob(os.path.join(ref, f"{prefix}--*.md"))):
+            if os.path.basename(path) == f"{prefix}--README.md":
+                continue  # the folder's own guide, not a card
             meta, body = read_md_with_meta(path)
             name = os.path.splitext(os.path.basename(path))[0]
             cards.append({"group": prefix, "name": name, "slug": name.split("--", 1)[1],
@@ -1345,6 +1505,15 @@ def build(out, graph_dir=None, base_url="", graph_ref="main"):
         return RefLinker(by_slug, root)
 
     reader_linker = linker_factory("../")
+    notes_by_slug = load_notes()
+    graph_refs = invert_graph_refs(cards, by_slug) if cards else {}
+    for b in books:
+        b["html"], extra = inject_sidenotes(b["html"], notes_by_slug.get(b["slug"], []),
+                                            b["slug"], b["chapter_ids"], reader_linker)
+        if extra:
+            b["entries"].extend(extra)
+        if graph_refs.get(b["slug"]):
+            b["html"] = inject_graph_markers(b["html"], graph_refs[b["slug"]])
     for i, b in enumerate(books):
         build_reader(site, b, books[i - 1] if i else None, books[i + 1] if i + 1 < len(books) else None, reader_linker, books)
     essays = load_essays()

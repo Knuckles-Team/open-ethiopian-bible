@@ -79,6 +79,65 @@ class TestBookParsing(unittest.TestCase):
             self.assertFalse(e[2].startswith(">"))
 
 
+class TestContextNotes(unittest.TestCase):
+    def test_inject_sidenotes_places_note_after_anchored_verse(self):
+        html = ('<p id="p3"><sup class="v" id="c7v42"><a href="#c7v42">42</a></sup> before. '
+                '<sup class="v" id="c7v43"><a href="#c7v43">43</a></sup> Rephan.</p>')
+        notes = [{"ch": 7, "v1": 43, "v2": None, "title": "The star-god",
+                  "body": "See Amos 5:26.", "id": ""}]
+        out, entries = build_site.inject_sidenotes(html, notes, "acts", {"7": "c7"}, None)
+        self.assertIn('id="sn-acts-7-43"', out)
+        self.assertLess(out.index('<p id="p3"'), out.index('id="sn-acts-7-43"'))
+        self.assertEqual(entries, [["sn-acts-7-43", "Context note", "See Amos 5:26."]])
+
+    def test_range_and_chapter_anchors(self):
+        html = ('<p id="p1"><sup class="v" id="c8v26"><a href="#c8v26">26</a></sup> a.</p>\n'
+                '<p id="p2"><sup class="v" id="c8v30"><a href="#c8v30">30</a></sup> b.</p>')
+        notes = [{"ch": 8, "v1": 26, "v2": 35, "title": "", "body": "x", "id": ""},
+                 {"ch": 8, "v1": None, "v2": None, "title": "", "body": "y", "id": ""}]
+        out, entries = build_site.inject_sidenotes(html, notes, "acts", {"8": "c8"}, None)
+        self.assertEqual([e[0] for e in entries], ["sn-acts-8-26", "sn-acts-8"])
+        self.assertLess(out.index("sn-acts-8-26"), out.index('id="sn-acts-8"'))
+
+    def test_invert_graph_refs_and_markers(self):
+        cards = [{"slug": "titles", "title": "Knowledge graph: christological titles",
+                  "body": "\n| Christ | 524 | Acts 7:43, Acts 2:36 | — |\nSee Acts 99:1.\n"}]
+        by_slug = {"acts": {"short": "Acts", "meta": {"canon_book": "Acts"},
+                            "chapter_ids": {"7": "c7", "2": "c2"},
+                            "anchor_ids": {"c7v43", "c2v36"}}}
+        refs = build_site.invert_graph_refs(cards, by_slug)
+        self.assertEqual(refs["acts"]["c7v43"],
+                         [("titles", "Knowledge graph: christological titles")])
+        html = '<sup class="v" id="c7v43"><a href="#c7v43">43</a></sup>'
+        out = build_site.inject_graph_markers(html, refs["acts"])
+        self.assertIn('sup class="gk"', out)
+        self.assertIn('href="../study/titles.html"', out)
+        self.assertIn("Study graph:", out)
+
+    def test_load_notes_reads_repo_seeds(self):
+        notes = build_site.load_notes()
+        acts = notes.get("acts", [])
+        self.assertEqual([(n["ch"], n["v1"], n["v2"]) for n in acts],
+                         [(7, 43, None), (8, 26, 35)])
+        self.assertEqual(acts[0]["title"], "The star-god named")
+        self.assertIn("amos", notes)
+
+    def test_load_graph_covers_new_collections_and_skips_readme(self):
+        with tempfile.TemporaryDirectory() as d:
+            ref = os.path.join(d, "reference")
+            os.makedirs(ref)
+            for name in ("kg--a.md", "fathers--b.md", "gospels--README.md", "gospels--c.md",
+                         "canon--d.md", "legal--e.md", "modern--f.md",
+                         "scripture--new-testament--05-acts.md"):
+                with open(os.path.join(ref, name), "w", encoding="utf-8") as f:
+                    f.write(f"---\ntitle: T {name}\n---\n\n# t\n")
+            names = {c["name"] for c in build_site.load_graph(d)}
+            self.assertIn("fathers--b", names)
+            self.assertIn("gospels--c", names)
+            self.assertNotIn("gospels--README", names)
+            self.assertNotIn("scripture--new-testament--05-acts", names)
+
+
 class TestMarkdown(unittest.TestCase):
     def test_blocks(self):
         out = build_site.md_to_html("## Head\n\nPara *em* and **b**.\n\n- one\n- two\n\n| a | b |\n|---|---|\n| 1 | 2 |\n")
@@ -171,6 +230,18 @@ class TestFullBuild(unittest.TestCase):
         with open(os.path.join(self.out, "read", "acts.html"), encoding="utf-8") as f:
             page = f.read()
         self.assertIn('id="fn15"', page)  # the new note kept sequential numbering
+
+    def test_context_notes_in_reader(self):
+        for slug, nid in (("acts", "sn-acts-7-43"), ("amos", "sn-amos-5-26")):
+            with open(os.path.join(self.out, "read", slug + ".html"), encoding="utf-8") as f:
+                page = f.read()
+            self.assertIn(f'id="{nid}"', page)
+            self.assertIn('class="sidenote"', page)
+        with open(os.path.join(self.out, "data", "text", "acts.json"), encoding="utf-8") as f:
+            self.assertIn("Context note", [r[1] for r in json.load(f)])
+        # tests build without the study graph, so no graph markers appear
+        with open(os.path.join(self.out, "read", "acts.html"), encoding="utf-8") as f:
+            self.assertNotIn('sup class="gk"', f.read())
 
     def test_book_switcher_on_every_reader_page(self):
         for b in self.books:
