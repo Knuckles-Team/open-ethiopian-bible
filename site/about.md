@@ -77,6 +77,13 @@ the new translations. See
 - Watch for context boxes beside the text (inline on small screens): notes
   written for the passage you are reading, and small markers on verses the
   study graph quotes — they open the evidence pages that cite them.
+- Machines welcome: `llms.txt` maps the site for AI readers; every book also
+  exists as plain markdown at the same path with `.md` (e.g. `read/acts.md`),
+  and the full text of every book is JSON under `data/text/`.
+- The evidence behind the site is maintained as a complete agent skill,
+  `jesus-christ-ethiopian-bible-docs`: point your agent at its
+  [SKILL.md](https://github.com/Knuckles-Team/skill-graphs/blob/main/skill_graphs/skills/jesus-christ-ethiopian-bible-docs/SKILL.md)
+  — with machine-readable `index.json` and `sources.json` beside it.
 - Press the **←** and **→** keys to move between chapters, **c** to open the contents, **b** to
   bookmark, and **/** to search.
 - The site remembers where you stopped reading, on your own device only.

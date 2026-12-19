@@ -1427,7 +1427,9 @@ def build_study(site, cards, books_by_slug, linker_factory, graph_ref):
     the Gospels, and what ancient writers outside the Bible said about Jesus and the first
     Christians. Every scripture reference opens in the reader.</p>
     <p class="fine">These pages are generated from the <a href="{GRAPH_REPO_URL}/tree/{graph_ref}/{GRAPH_DIR_IN_REPO}" rel="noopener">jesus-christ-ethiopian-bible-docs</a>
-    skill graph and update when it does.</p></header>
+    skill graph and update when it does. The whole graph is also an agent skill: its
+    <a href="{GRAPH_REPO_URL}/blob/{graph_ref}/{GRAPH_DIR_IN_REPO}/SKILL.md" rel="noopener">SKILL.md</a>
+    entry point and machine-readable index live in the same folder.</p></header>
   {''.join(sections)}
 </div>"""
     site.write("study/index.html", "Study", body, root=root, active="study",
@@ -1486,6 +1488,52 @@ def build_404(site):
 
 # ---------------------------------------------------------------- main
 
+def write_llms(path, books, graph_ref="main"):
+    """llms.txt (https://llmstxt.org): a map of the site for language models."""
+    L = ["# Open Ethiopian Bible", "",
+         "> An English Bible following the canon of the Ethiopian Orthodox Tewahedo "
+         "Church: 91 books, every text in the public domain (CC0-1.0). The site is "
+         "static: every page reads without JavaScript.", "",
+         "This file maps the site for language models and other agents. Copy, quote, "
+         "adapt and publish any text here freely, without permission.", "",
+         "## Reading a book", "",
+         "- Each book exists twice: `read/<slug>.md` is its plain markdown source "
+         "(verse numbers as `**N**`, chapters as `## Chapter N`), `read/<slug>.html` "
+         "the same text as a reading page.",
+         "- `data/books.json`: every book with its section and chapter map.",
+         "- `data/text/<slug>.json`: the full text of one book as rows "
+         "`[anchor, reference, text]`; anchors like `c7v43` are stable deep links.",
+         "- `sitemap.xml`: every page URL. The site search runs only in a browser; "
+         "for programmatic search fetch the JSON rows and match substrings.", ""]
+    for sec, label in SECTION_LABEL.items():
+        group = [b for b in books if b["section"] == sec]
+        if not group:
+            continue
+        L.append(f"## {label}")
+        L.append("")
+        L.extend(f"- [{b['short']}](read/{b['slug']}.md)" for b in group)
+        L.append("")
+    L += ["## Study and context", "",
+          "- [Study index](study/index.html): the evidence graph around the Bible — "
+          "ancient witnesses, the Fathers, gospels beyond the four, canon registers, "
+          "Roman records, modern claims — each card linking its sources.",
+          "- [History index](history/index.html): essays from Aksum to today, the canon, "
+          "1 Enoch and Jubilees, Ge'ez, the Tewahedo church.",
+          "- [About this edition](about.html): sources and licences of every book.",
+          "- Context notes written for passages: `notes/` in the repository "
+          "(https://github.com/Knuckles-Team/open-ethiopian-bible), CC0, format in "
+          "notes/README.md.", "",
+          "## Knowledge graph", "",
+          "- The evidence graph is maintained as a complete agent skill, "
+          "`jesus-christ-ethiopian-bible-docs` (Knuckles-Team/skill-graphs): "
+          f"[SKILL.md]({GRAPH_REPO_URL}/blob/{graph_ref}/{GRAPH_DIR_IN_REPO}/SKILL.md) "
+          "is its entry point, with a machine-readable `index.json` and `sources.json` "
+          "beside it and the reference cards under `reference/`. Study pages are generated "
+          "from it, and verses it quotes are marked in the reader.", ""]
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(L))
+
+
 def build(out, graph_dir=None, base_url="", graph_ref="main"):
     if os.path.isdir(out):
         shutil.rmtree(out)
@@ -1533,6 +1581,12 @@ def build(out, graph_dir=None, base_url="", graph_ref="main"):
             json.dump(b["entries"], f, ensure_ascii=False, separators=(",", ":"))
         index.append({"slug": b["slug"], "name": b["short"], "section": b["section"],
                       "chapters": {n["id"]: n["label"] for n in b["nav"] if not n.get("part")}})
+    # plain markdown mirrors beside the reading pages, and the agent map
+    for b in books:
+        with open(b["path"], encoding="utf-8") as src, \
+                open(os.path.join(out, "read", f"{b['slug']}.md"), "w", encoding="utf-8") as dst:
+            dst.write(src.read())
+    write_llms(os.path.join(out, "llms.txt"), books, graph_ref)
     with open(os.path.join(out, "data", "books.json"), "w", encoding="utf-8") as f:
         json.dump(index, f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(out, ".nojekyll"), "w") as f:

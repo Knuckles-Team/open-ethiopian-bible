@@ -290,5 +290,31 @@ class TestFullBuild(unittest.TestCase):
                          build_site.MARK_COLORS)
 
 
+    def test_ai_navigation_layer(self):
+        # llms.txt maps the site for agents: licence, feeds, and the skill graph.
+        with open(os.path.join(self.out, "llms.txt"), encoding="utf-8") as f:
+            llms = f.read()
+        self.assertTrue(llms.startswith("# Open Ethiopian Bible"))
+        self.assertIn("CC0-1.0", llms)
+        for feed in ("data/books.json", "data/text/<slug>.json", "sitemap.xml"):
+            self.assertIn(feed, llms)
+        for target in ("SKILL.md", "index.json", "notes/README.md", "study/index.html",
+                       "history/index.html", "about.html"):
+            self.assertIn(target, llms)
+        # every book is offered as a markdown mirror, and the mirror exists and
+        # is byte-identical to the repository source
+        for b in self.books:
+            self.assertIn(f"[{b['short']}](read/{b['slug']}.md)", llms)
+            mirror = os.path.join(self.out, "read", b["slug"] + ".md")
+            self.assertTrue(os.path.exists(mirror), b["slug"])
+            with open(mirror, encoding="utf-8") as f, open(b["path"], encoding="utf-8") as src:
+                self.assertEqual(f.read(), src.read(), b["slug"])
+        # the About page points humans and machines at the same feeds
+        with open(os.path.join(self.out, "about.html"), encoding="utf-8") as f:
+            about = f.read()
+        self.assertIn("llms.txt", about)
+        self.assertIn("SKILL.md", about)
+
+
 if __name__ == "__main__":
     unittest.main()
