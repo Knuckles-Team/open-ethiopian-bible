@@ -290,6 +290,20 @@ class TestFullBuild(unittest.TestCase):
                          build_site.MARK_COLORS)
 
 
+    def test_context_note_chip_in_readbar(self):
+        # the bar counts the book's context notes and jumps to the first;
+        # books without notes carry no chip
+        for slug, want in (("acts", "2 notes"), ("amos", "1 note"), ("genesis", None)):
+            with open(os.path.join(self.out, "read", slug + ".html"), encoding="utf-8") as f:
+                page = f.read()
+            if want:
+                self.assertIn('class="rb-notes"', page, slug)
+                self.assertIn(want, page, slug)
+            else:
+                self.assertNotIn("rb-notes", page, slug)
+        with open(os.path.join(self.out, "read", "acts.html"), encoding="utf-8") as f:
+            self.assertIn('href="#sn-acts-7-43"', f.read())
+
     def test_ai_navigation_layer(self):
         # llms.txt maps the site for agents: licence, feeds, and the skill graph.
         with open(os.path.join(self.out, "llms.txt"), encoding="utf-8") as f:
@@ -314,6 +328,40 @@ class TestFullBuild(unittest.TestCase):
             about = f.read()
         self.assertIn("llms.txt", about)
         self.assertIn("SKILL.md", about)
+
+
+class TestGraphBuild(unittest.TestCase):
+    """A minimal one-card graph: the reader gains markers, a citing-cards
+    strip on the quoted book, and the study index renders the card."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.out = os.path.join(cls.tmp.name, "site")
+        ref = os.path.join(cls.tmp.name, "graph", "reference")
+        os.makedirs(ref)
+        with open(os.path.join(ref, "kg--test-card.md"), "w", encoding="utf-8") as f:
+            f.write('---\ntitle: "A test card quoting Acts"\n---\n\n'
+                    "# Test card\n\nIt quotes Acts 7:43 in its argument.\n")
+        cls.site, cls.books, cls.cards = build_site.build(cls.out, ref, "https://example.org/oeb/")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_book_page_lists_citing_study_cards(self):
+        with open(os.path.join(self.out, "read", "acts.html"), encoding="utf-8") as f:
+            page = f.read()
+        self.assertIn('class="book-cards"', page)
+        self.assertIn('href="../study/test-card.html"', page)
+        self.assertIn("A test card quoting Acts", page)
+        self.assertIn('sup class="gk"', page)  # the verse marker still lands
+        with open(os.path.join(self.out, "read", "genesis.html"), encoding="utf-8") as f:
+            self.assertNotIn("book-cards", f.read())
+
+    def test_study_index_renders_the_card(self):
+        with open(os.path.join(self.out, "study", "index.html"), encoding="utf-8") as f:
+            self.assertIn('href="test-card.html"', f.read())
 
 
 if __name__ == "__main__":

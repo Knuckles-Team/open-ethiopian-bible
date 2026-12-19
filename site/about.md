@@ -76,7 +76,9 @@ the new translations. See
   kept on your own device only, in your browser.
 - Watch for context boxes beside the text (inline on small screens): notes
   written for the passage you are reading, and small markers on verses the
-  study graph quotes — they open the evidence pages that cite them.
+  study graph quotes — they open the evidence pages that cite them. The
+  reading bar counts the context notes in the book you are reading, and each
+  book page lists the study cards that quote it.
 - Machines welcome: `llms.txt` maps the site for AI readers; every book also
   exists as plain markdown at the same path with `.md` (e.g. `read/acts.md`),
   and the full text of every book is JSON under `data/text/`.

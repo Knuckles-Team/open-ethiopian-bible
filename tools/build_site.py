@@ -729,7 +729,7 @@ class Site:
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="site-head-in">
-    <a class="brand" href="{root}index.html">{ICONS["cross"]}<span>Open Ethiopian Bible</span></a>
+    <a class="brand" href="{root}index.html" aria-label="Open Ethiopian Bible">{ICONS["cross"]}<span>Open Ethiopian Bible</span></a>
     <nav class="site-nav" id="site-nav" aria-label="Main">{self.nav(root, active)}</nav>
     <div class="head-tools">
       <a class="icon-btn" href="{root}search.html" aria-label="Search">{ICONS["search"]}</a>
@@ -953,12 +953,29 @@ def build_reader(site, b, prev_b, next_b, linker, all_books):
   <p class="markpop-state" id="markpop-state" hidden></p>
   <button type="button" class="markpop-all" data-action="marks-open">Your bookmarks <span id="markpop-count"></span></button>
 </div>"""
+    notes = b.get("context_notes") or []
+    note_chip = ""
+    if notes:
+        n = len(notes)
+        href = f' href="#{notes[0]["id"]}"' if notes[0].get("id") else ""
+        note_chip = (f'<a class="rb-notes"{href} title="Context notes written for this book — '
+                     f'jump to the first">{n} note{"s" if n != 1 else ""}</a>')
+    cite = b.get("cite_cards") or []
+    cards_strip = ""
+    if cite:
+        items = "".join(f'<li><a href="../study/{cs}.html">{esc(t.replace("Knowledge graph: ", ""))}</a></li>'
+                        for cs, t in cite)
+        cards_strip = (f'<aside class="book-cards"><h2>In the study graph</h2>'
+                       f'<p class="fine">Evidence cards that quote verses in this book — '
+                       f'the verses carry a ◈ marker in the text above, and each card links its sources.</p>'
+                       f'<ul>{items}</ul></aside>')
     bar = f"""
 <div class="readbar" id="readbar">
   <div class="readbar-in">
     <button class="rb-btn" type="button" data-action="contents" aria-controls="contents" aria-expanded="false"{'' if has_toc else ' hidden'}>{ICONS["list"]}<span class="rb-label"><span class="rb-book">{esc(b["short"])}</span> <span class="rb-ch" id="rb-ch"></span></span></button>
     <span class="rb-title"{' hidden' if has_toc else ''}>{esc(b["short"])}</span>
     <div class="rb-right">
+      {note_chip}
       <button class="icon-btn" type="button" data-action="prev-ch" aria-label="Previous chapter"{'' if has_toc else ' hidden'}>{ICONS["left"]}</button>
       <button class="icon-btn" type="button" data-action="next-ch" aria-label="Next chapter"{'' if has_toc else ' hidden'}>{ICONS["right"]}</button>
       <button class="icon-btn marks-btn" type="button" data-action="markpop" aria-label="Bookmark this verse" aria-controls="markpop" aria-expanded="false">{ICONS["bookmark"]}<span class="mark-badge" id="mark-badge" hidden></span></button>
@@ -983,6 +1000,7 @@ def build_reader(site, b, prev_b, next_b, linker, all_books):
 {b['html']}
   </article>
   {b['notes']}
+  {cards_strip}
   <nav class="pager" aria-label="Books">{''.join(pager)}</nav>
 </div>
 <div class="drawer" id="contents" role="dialog" aria-modal="true" aria-label="Contents of {esc(b['short'])}" hidden>
@@ -1555,6 +1573,16 @@ def build(out, graph_dir=None, base_url="", graph_ref="main"):
     reader_linker = linker_factory("../")
     notes_by_slug = load_notes()
     graph_refs = invert_graph_refs(cards, by_slug) if cards else {}
+    # invert the verse->cards map once per book: which study cards cite this book
+    cards_by_book = {}
+    for slug, by_vid in graph_refs.items():
+        citing, seen = [], set()
+        for cards_ in by_vid.values():
+            for cs, ct in cards_:
+                if cs not in seen:
+                    seen.add(cs)
+                    citing.append((cs, ct))
+        cards_by_book[slug] = citing
     for b in books:
         b["html"], extra = inject_sidenotes(b["html"], notes_by_slug.get(b["slug"], []),
                                             b["slug"], b["chapter_ids"], reader_linker)
@@ -1562,6 +1590,8 @@ def build(out, graph_dir=None, base_url="", graph_ref="main"):
             b["entries"].extend(extra)
         if graph_refs.get(b["slug"]):
             b["html"] = inject_graph_markers(b["html"], graph_refs[b["slug"]])
+        b["context_notes"] = notes_by_slug.get(b["slug"], [])
+        b["cite_cards"] = cards_by_book.get(b["slug"], [])
     for i, b in enumerate(books):
         build_reader(site, b, books[i - 1] if i else None, books[i + 1] if i + 1 < len(books) else None, reader_linker, books)
     essays = load_essays()
