@@ -152,8 +152,10 @@ def body_to_html(body, book_id_, skip_first_h1=False):
 
     Supported: # / ## / ### headings, paragraphs, --- rules, **bold**, *italics*,
     numeric footnote definitions ([123] text, possibly multi-line) and their
-    inline references. Everything else is escaped.
+    inline references. Everything else is escaped. HTML comments are hidden
+    metadata and are dropped before escaping, never shown as text.
     """
+    body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
     esc = html_mod.escape(body, quote=False)
     # Sources author indentation entities for quoted poetry; pass a small
     # whitelist through, everything else stays escaped.

@@ -525,6 +525,9 @@ def md_to_html(md, linker=None, link_map=None, heading_offset=0, toc=None):
     """Block Markdown: headings, paragraphs, lists, quotes, tables, rules, and
     two custom blocks: ':::timeline' (rows 'when | title | text') and
     ':::note' (a highlighted aside)."""
+    # HTML comments are hidden metadata (fetch provenance in graph cards and
+    # elsewhere); they are not content and must never surface as escaped text.
+    md = re.sub(r"<!--.*?-->", "", md, flags=re.S)
     lines = md.split("\n")
     out, i = [], 0
     used = set()
@@ -1414,8 +1417,14 @@ def build_study(site, cards, books_by_slug, linker_factory, graph_ref):
         src = c["meta"].get("source_url")
         lic = c["meta"].get("license")
         facts = []
+        name = c["meta"].get("source_name")
+        if name:
+            facts.append(esc(name))
         if src:
             facts.append(f'<a href="{esc(src)}" rel="noopener" target="_blank">Source record</a>')
+        fetched = c["meta"].get("fetched")
+        if fetched:
+            facts.append(f"Fetched {esc(fetched)}")
         if lic:
             facts.append(esc(lic))
         facts.append(f'<a href="{GRAPH_REPO_URL}/blob/{graph_ref}/{GRAPH_DIR_IN_REPO}/reference/{c["name"]}.md" rel="noopener" target="_blank">Card in the skill graph</a>')

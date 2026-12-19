@@ -151,6 +151,18 @@ class TestMarkdown(unittest.TestCase):
         self.assertIn('class="timeline"', out)
         self.assertIn("<h3>Bruce</h3>", out)
 
+    def test_html_comments_never_surface_as_text(self):
+        out = build_site.md_to_html(
+            "Para. <!-- Extracted from https://x.example on 2026-10-26. --> More.\n")
+        self.assertNotIn("<!--", out)
+        self.assertNotIn("&lt;!", out)
+        self.assertIn("Para.", out)
+        self.assertIn("More.", out)
+        out2 = build_site.render.body_to_html("Book. <!-- hidden --> Tail.\n", "b0")
+        self.assertNotIn("<!--", out2)
+        self.assertIn("Book.", out2)
+        self.assertIn("Tail.", out2)
+
 
 class TestFullBuild(unittest.TestCase):
     @classmethod
@@ -341,8 +353,13 @@ class TestGraphBuild(unittest.TestCase):
         ref = os.path.join(cls.tmp.name, "graph", "reference")
         os.makedirs(ref)
         with open(os.path.join(ref, "kg--test-card.md"), "w", encoding="utf-8") as f:
-            f.write('---\ntitle: "A test card quoting Acts"\n---\n\n'
-                    "# Test card\n\nIt quotes Acts 7:43 in its argument.\n")
+            f.write('---\ntitle: "A test card quoting Acts"\n'
+                    'source_name: "A test translation"\n'
+                    'fetched: "2026-10-26"\n'
+                    '---\n\n'
+                    "# Test card\n\n"
+                    "<!-- Fetched from https://example.org/src on 2026-10-26. -->\n"
+                    "It quotes Acts 7:43 in its argument.\n")
         cls.site, cls.books, cls.cards = build_site.build(cls.out, ref, "https://example.org/oeb/")
 
     @classmethod
@@ -362,6 +379,13 @@ class TestGraphBuild(unittest.TestCase):
     def test_study_index_renders_the_card(self):
         with open(os.path.join(self.out, "study", "index.html"), encoding="utf-8") as f:
             self.assertIn('href="test-card.html"', f.read())
+
+    def test_provenance_facts_not_comments(self):
+        with open(os.path.join(self.out, "study", "test-card.html"), encoding="utf-8") as f:
+            page = f.read()
+        self.assertNotIn("<!--", page)
+        self.assertIn("A test translation", page)   # source_name fact
+        self.assertIn("Fetched 2026-10-26", page)   # fetched fact
 
 
 if __name__ == "__main__":
